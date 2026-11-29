@@ -1,36 +1,3 @@
-const legacyDefault = {
-  formatVersion: 1,
-  settings: {
-    bookTitle: "同人音楽派！",
-    volume: "VOL.3",
-    sectionTitle: "おすすめ楽曲紹介",
-    season: "2025 WINTER",
-    intro: "イベントで出会った作品から、耳に残った音や聴きどころを紹介します。",
-    itemsPerPage: 3,
-    startPage: 12,
-  },
-  reviews: [
-    {
-      title: "The Candy House", artist: "mew", circle: "mew", event: "M3-2025秋",
-      album: "Sweet Nightmare", difficulty: "★☆☆", tags: ["中毒性", "エレクトロポップ", "ホーリーライズ"],
-      comment: "甘い夢みたいな旋律の奥に、少し危ういエレクトロポップが覗く一枚。ツインボーカルの掛け合いと、ループするリズムが心地よく、気づけば何度も再生してしまいます。",
-      url: "", qrImage: "",
-    },
-    {
-      title: "ふしぎ巡り合う旅", artist: "水里 feat. ruha", circle: "Aqua Piece", event: "M3-2025秋",
-      album: "見習い魔法使いの旅", difficulty: "★☆☆", tags: ["ケルト音楽", "ファンタジー", "軽快"],
-      comment: "ケルト音楽の軽やかな旋律と、ファンタジーらしい笛の音色が印象的。旅の始まりを思わせる弾むリズムに、物語の景色がすっと広がります。ゲーム音楽が好きな人にもすすめたい一曲です。",
-      url: "", qrImage: "",
-    },
-    {
-      title: "あの夏の日", artist: "NO.1P", circle: "stellaris.", event: "M3-2025秋",
-      album: "Recollection", difficulty: "★☆☆", tags: ["ポップス", "男性ボーカル", "ノスタルジック"],
-      comment: "ギターとピアノを中心に描かれる、懐かしく澄んだミドルチューン。丁寧に重ねられた音が、夏の記憶をそっと呼び起こします。派手さよりも、曲の世界に自然と浸れるところが魅力です。",
-      url: "", qrImage: "",
-    },
-  ],
-};
-
 const defaultPageSettings = {
   trimSize: { widthMm: 148, heightMm: 210 },
   bleedMm: 3,
@@ -75,29 +42,74 @@ const FONT_CATALOG = [
 ];
 const BUILTIN_DESIGN_TEMPLATES = [
   {
-    schemaVersion: 1, type: "doujin-page-design", id: "literary-editorial", name: "文芸誌・縦の流れ",
+    schemaVersion: 2, type: "doujin-page-design", id: "literary-editorial", name: "文芸誌・縦の流れ",
     description: "細い罫線と余白を使う、読み物中心の一段組デザイン。",
     layout: { header: "rule", articleColumns: 1 },
     components: { reviewCard: "rail", heading: "rule", quote: "rail", image: "frame", qa: "card", footer: "line" },
     colors: { ink: "#202523", muted: "#65716a", line: "#d8dfda", paper: "#FFFFFF", canvas: "#eef1ee", accent: "#267669", accentSoft: "#eaf3ef", warm: "#c96745", danger: "#a34333" },
+    typography: clone(TYPOGRAPHY_DEFAULTS),
   },
   {
-    schemaVersion: 1, type: "doujin-page-design", id: "field-notes", name: "フィールドノート・二段組",
+    schemaVersion: 2, type: "doujin-page-design", id: "field-notes", name: "フィールドノート・二段組",
     description: "中央見出しと二段組で情報を整理する、ノート風デザイン。",
     layout: { header: "centered", articleColumns: 2 },
     components: { reviewCard: "plain", heading: "index", quote: "pull", image: "captioned", qa: "minimal", footer: "quiet" },
     colors: { ink: "#26313b", muted: "#62717b", line: "#cbd4d8", paper: "#FFFFFF", canvas: "#edf1f2", accent: "#315e78", accentSoft: "#e5eef2", warm: "#ad7232", danger: "#9e3d3d" },
+    typography: clone(TYPOGRAPHY_DEFAULTS),
   },
   {
-    schemaVersion: 1, type: "doujin-page-design", id: "festival-poster", name: "フェスティバル・ポスター",
+    schemaVersion: 2, type: "doujin-page-design", id: "festival-poster", name: "フェスティバル・ポスター",
     description: "色面の見出しとカード型レビューを使う、イベント誌風デザイン。",
     layout: { header: "banner", articleColumns: 1 },
     components: { reviewCard: "poster", heading: "banner", quote: "boxed", image: "rounded", qa: "tagged", footer: "accent" },
     colors: { ink: "#342338", muted: "#746277", line: "#e4cddd", paper: "#FFFFFF", canvas: "#f5eaf4", accent: "#a62a78", accentSoft: "#f8e5f1", warm: "#e47739", danger: "#9c2840" },
+    typography: clone(TYPOGRAPHY_DEFAULTS),
   },
 ];
 const BUILTIN_DESIGN_TEMPLATE_IDS = new Set(BUILTIN_DESIGN_TEMPLATES.map((template) => template.id));
 const DEFAULT_DESIGN_TEMPLATE_ID = "literary-editorial";
+const DEFAULT_PROJECT = {
+  formatVersion: 6,
+  document: {
+    title: "同人音楽派！",
+    volume: "VOL.3",
+    language: "ja",
+    designTemplateId: DEFAULT_DESIGN_TEMPLATE_ID,
+    pageSettings: { ...clone(defaultPageSettings), startPage: 12 },
+  },
+  sections: [{
+    id: "section-reviews-1",
+    type: "review",
+    title: "おすすめ楽曲紹介",
+    template: "review",
+    reviewLayout: { pattern: "grid", rows: 3, columns: 1 },
+    header: {
+      kicker: "2025 WINTER",
+      intro: "イベントで出会った作品から、耳に残った音や聴きどころを紹介します。",
+    },
+    items: [
+      {
+        title: "The Candy House", artist: "mew", circle: "mew", event: "M3-2025秋",
+        album: "Sweet Nightmare", difficulty: "★☆☆", tags: ["中毒性", "エレクトロポップ", "ホーリーライズ"],
+        comment: "甘い夢みたいな旋律の奥に、少し危ういエレクトロポップが覗く一枚。ツインボーカルの掛け合いと、ループするリズムが心地よく、気づけば何度も再生してしまいます。",
+        url: "", qrImage: "",
+      },
+      {
+        title: "ふしぎ巡り合う旅", artist: "水里 feat. ruha", circle: "Aqua Piece", event: "M3-2025秋",
+        album: "見習い魔法使いの旅", difficulty: "★☆☆", tags: ["ケルト音楽", "ファンタジー", "軽快"],
+        comment: "ケルト音楽の軽やかな旋律と、ファンタジーらしい笛の音色が印象的。旅の始まりを思わせる弾むリズムに、物語の景色がすっと広がります。ゲーム音楽が好きな人にもすすめたい一曲です。",
+        url: "", qrImage: "",
+      },
+      {
+        title: "あの夏の日", artist: "NO.1P", circle: "stellaris.", event: "M3-2025秋",
+        album: "Recollection", difficulty: "★☆☆", tags: ["ポップス", "男性ボーカル", "ノスタルジック"],
+        comment: "ギターとピアノを中心に描かれる、懐かしく澄んだミドルチューン。丁寧に重ねられた音が、夏の記憶をそっと呼び起こします。派手さよりも、曲の世界に自然と浸れるところが魅力です。",
+        url: "", qrImage: "",
+      },
+    ],
+  }],
+  customDesignTemplates: [],
+};
 const REVIEW_LAYOUT_DEFAULTS = {
   grid: { rows: 3, columns: 1 },
   feature: { rows: 3, columns: 2 },
@@ -147,8 +159,7 @@ const pdfCliStatus = document.querySelector("#pdf-cli-status");
 const validatePdfButton = document.querySelector("#validate-pdf-button");
 const generatePdfButton = document.querySelector("#generate-pdf-button");
 const stopServerButton = document.querySelector("#stop-server-button");
-let project = migrateLegacyProject(legacyDefault);
-let projectSourceFormatVersion = 6;
+let project = normalizeProject(DEFAULT_PROJECT);
 let selectedSectionId = null;
 let overflowWarnings = new Map();
 let imageWarnings = new Map();
@@ -194,8 +205,8 @@ const DESIGN_COMPONENT_KEYS = Object.keys(DESIGN_TEMPLATE_CHOICES).filter((key) 
 
 function normalizeDesignTemplate(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("デザインテンプレートはJSONオブジェクトにしてください。");
-  if (![1, DESIGN_TEMPLATE_SCHEMA_VERSION].includes(value.schemaVersion) || value.type !== "doujin-page-design") {
-    throw new Error("デザインテンプレートの形式が違います。schemaVersion 1 または 2 の doujin-page-design を指定してください。");
+  if (value.schemaVersion !== DESIGN_TEMPLATE_SCHEMA_VERSION || value.type !== "doujin-page-design") {
+    throw new Error(`デザインテンプレートはschemaVersion ${DESIGN_TEMPLATE_SCHEMA_VERSION} の doujin-page-design を指定してください。`);
   }
   const id = String(value.id ?? "").trim();
   const name = String(value.name ?? "").trim();
@@ -261,8 +272,8 @@ function packageDesignComponent(variant, textRole, values = {}) {
   };
 }
 
-function resolveDesignTemplateV2(template) {
-  if (![1, DESIGN_TEMPLATE_SCHEMA_VERSION].includes(template.schemaVersion)) {
+function resolveDesignTemplate(template) {
+  if (template.schemaVersion !== DESIGN_TEMPLATE_SCHEMA_VERSION) {
     throw new Error(`デザイン「${template.id}」のschemaVersion ${String(template.schemaVersion)}はパッケージへ変換できません。`);
   }
   const { layout, components, colors } = template;
@@ -356,29 +367,26 @@ function packageFeatures(documentData, design) {
   return [...features].sort();
 }
 
-async function createPublicationPackage(sourceFormatVersion = 6) {
+async function createPublicationPackage() {
   if (!Array.isArray(project.sections) || project.sections.length === 0) {
     throw new Error("パッケージに含めるセクションを1つ以上追加してください。");
   }
   const designSource = [...BUILTIN_DESIGN_TEMPLATES, ...project.customDesignTemplates]
     .find((template) => template.id === project.document.designTemplateId);
   if (!designSource) throw new Error(`選択中デザイン「${project.document.designTemplateId}」を解決できません。`);
-  const design = resolveDesignTemplateV2(designSource);
-  const documentV6 = {
+  const design = resolveDesignTemplate(designSource);
+  const documentSnapshot = {
     formatVersion: 6,
     document: clone(project.document),
     sections: clone(project.sections),
-    customDesignTemplates: project.customDesignTemplates.map(resolveDesignTemplateV2),
+    customDesignTemplates: project.customDesignTemplates.map(resolveDesignTemplate),
   };
-  await convertPublicationImages(documentV6.document.pageSettings, documentV6.sections);
-  const migrationWarnings = sourceFormatVersion < 6
-    ? [{ code: "legacy-document-upgraded", path: "$.formatVersion", message: `読み込み元v${sourceFormatVersion}をエディタの既存移行処理でv6へ正規化してからパッケージにしました。` }]
-    : [];
+  await convertPublicationImages(documentSnapshot.document.pageSettings, documentSnapshot.sections);
   return {
-    packageType: "tqdon-publication",
+    packageType: "doujinshi-book-publication",
     packageVersion: PACKAGE_VERSION,
     sourceFormatVersion: 6,
-    document: documentV6,
+    document: documentSnapshot,
     design,
     renderContract: {
       contractVersion: 1,
@@ -390,10 +398,9 @@ async function createPublicationPackage(sourceFormatVersion = 6) {
       blockFlow: "keep-block-with-caption-v1",
       pageOrder: "document-order-v1",
       bleedBox: "trim-plus-bleed-all-sides-v1",
-      requiredFeatures: packageFeatures({ ...documentV6.document, sections: documentV6.sections }, design),
+      requiredFeatures: packageFeatures({ ...documentSnapshot.document, sections: documentSnapshot.sections }, design),
     },
     fontManifest: FONT_CATALOG.map(({ minWeight, maxWeight, file, ...manifest }) => manifest),
-    migrationWarnings,
   };
 }
 
@@ -560,37 +567,7 @@ function normalizePageSettings(value = {}) {
   };
 }
 
-function migrateLegacyProject(value) {
-  if (!value.settings || typeof value.settings !== "object" || Array.isArray(value.settings) || !Array.isArray(value.reviews)) {
-    throw new Error("v1 JSONの形式が違います。設定とレビュー配列を確認してください。");
-  }
-  const settings = value.settings;
-  const reviews = value.reviews.map(normalizeReview);
-  return {
-    document: {
-      title: String(settings.bookTitle ?? ""),
-      volume: String(settings.volume ?? ""),
-      language: "ja",
-      designTemplateId: DEFAULT_DESIGN_TEMPLATE_ID,
-      pageSettings: normalizePageSettings({ startPage: settings.startPage }),
-    },
-    sections: [{
-      id: "section-reviews-1",
-      type: "review",
-      title: String(settings.sectionTitle ?? "おすすめ楽曲紹介"),
-      template: "review",
-      reviewLayout: normalizeReviewLayout({ pattern: "grid", rows: Number(settings.itemsPerPage) === 2 ? 2 : 3, columns: 1 }),
-      header: {
-        kicker: String(settings.season ?? ""),
-        intro: String(settings.intro ?? ""),
-      },
-      items: reviews,
-    }],
-    customDesignTemplates: [],
-  };
-}
-
-function normalizeProjectData(value, formatVersion = 5) {
+function normalizeProjectData(value) {
   if (!value.document || typeof value.document !== "object" || Array.isArray(value.document) || !Array.isArray(value.sections)) {
     throw new Error("JSONにはdocumentとsectionsが必要です。");
   }
@@ -613,9 +590,7 @@ function normalizeProjectData(value, formatVersion = 5) {
         type: "review",
         title: String(section.title ?? ""),
         template: "review",
-        reviewLayout: formatVersion >= 5
-          ? normalizeReviewLayout(section.reviewLayout ?? REVIEW_LAYOUT_DEFAULTS.grid)
-          : normalizeReviewLayout({ pattern: "grid", rows: Number(section.itemsPerPage) === 2 ? 2 : 3, columns: 1 }),
+        reviewLayout: normalizeReviewLayout(section.reviewLayout ?? REVIEW_LAYOUT_DEFAULTS.grid),
         header: {
           kicker: String(section.header?.kicker ?? ""),
           intro: String(section.header?.intro ?? ""),
@@ -660,11 +635,8 @@ function normalizeProjectData(value, formatVersion = 5) {
     throw new Error(`${sectionIndex + 1}番目のセクション種別には対応していません。`);
   });
   const documentData = value.document;
-  const customDesignTemplates = formatVersion >= 4 ? normalizeCustomDesignTemplates(value.customDesignTemplates ?? []) : [];
-  const oldPresetToTemplate = { editorial: "literary-editorial", monochrome: "field-notes", festival: "festival-poster" };
-  const designTemplateId = formatVersion >= 4
-    ? String(documentData.designTemplateId ?? DEFAULT_DESIGN_TEMPLATE_ID)
-    : oldPresetToTemplate[documentData.stylePreset] ?? DEFAULT_DESIGN_TEMPLATE_ID;
+  const customDesignTemplates = normalizeCustomDesignTemplates(value.customDesignTemplates);
+  const designTemplateId = String(documentData.designTemplateId ?? DEFAULT_DESIGN_TEMPLATE_ID);
   const knownDesignIds = new Set([...BUILTIN_DESIGN_TEMPLATES, ...customDesignTemplates].map((template) => template.id));
   return {
     document: {
@@ -683,9 +655,10 @@ function normalizeProject(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("JSONの形式が違います。保存した組版データを選んでください。");
   }
-  if (value.formatVersion === 1) return migrateLegacyProject(value);
-  if ([2, 3, 4, 5, 6].includes(value.formatVersion)) return normalizeProjectData(value, value.formatVersion);
-  throw new Error(`formatVersion ${String(value.formatVersion ?? "なし")}には対応していません。v1〜v6のJSONを選んでください。`);
+  if (value.formatVersion !== 6) {
+    throw new Error("現在のJSON形式 (formatVersion 6) のファイルを選んでください。旧形式は読み込めません。");
+  }
+  return normalizeProjectData(value);
 }
 
 function field(label, fieldName, value, options = {}) {
@@ -1775,7 +1748,7 @@ document.querySelector("#print-button").addEventListener("click", () => {
 });
 
 stopServerButton.addEventListener("click", async () => {
-  const shouldStop = window.confirm("TQDONのローカルサーバーを停止します。未保存の編集内容は保存されません。停止しますか？");
+  const shouldStop = window.confirm("同人誌組版ツールのローカルサーバーを停止します。未保存の編集内容は保存されません。停止しますか？");
   if (!shouldStop) return;
   stopServerButton.disabled = true;
   try {
@@ -1786,7 +1759,7 @@ stopServerButton.addEventListener("click", async () => {
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.message ?? "サーバーを停止できませんでした。");
     stopServerButton.textContent = "停止しました";
-    setNotice("TQDONサーバーを停止しました。このタブは閉じて構いません。");
+    setNotice("同人誌組版ツールのサーバーを停止しました。このタブは閉じて構いません。");
     pdfCliStatus.textContent = "ローカルサーバーは停止しています。再開するには起動ショートカットを押してください。";
   } catch (error) {
     stopServerButton.disabled = false;
@@ -1800,14 +1773,14 @@ document.querySelector("#export-button").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "interior-layout-v6.json";
+  link.download = "doujinshi-book.json";
   link.click();
   URL.revokeObjectURL(url);
   setNotice("v6 JSONを保存しました。");
 });
 document.querySelector("#export-package-button").addEventListener("click", async () => {
   try {
-    const publicationPackage = await createPublicationPackage(projectSourceFormatVersion);
+    const publicationPackage = await createPublicationPackage();
     const payload = JSON.stringify(publicationPackage, null, 2);
     const blob = new Blob([payload], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -1842,7 +1815,7 @@ async function sendPackageToGenerator(action) {
   const buttons = [validatePdfButton, generatePdfButton];
   buttons.forEach((button) => { button.disabled = true; });
   try {
-    const publicationPackage = await createPublicationPackage(projectSourceFormatVersion);
+    const publicationPackage = await createPublicationPackage();
     setNotice(action === "validate" ? "PDF生成器で検証しています…" : "PDFを組版しています…");
     const response = await fetch(`/api/pdf/${action}`, {
       method: "POST",
@@ -1892,13 +1865,10 @@ importFile.addEventListener("change", async () => {
     const normalized = normalizeProject(parsed);
     project = normalized;
     selectedSectionId = null;
-    projectSourceFormatVersion = parsed.formatVersion;
     applyDesignTemplate();
     renderEditor();
     renderPreview();
-    setNotice(parsed.formatVersion < 6
-      ? `v${parsed.formatVersion} JSONを読み込み、v6形式へ移行しました。`
-      : "v6 JSONを読み込みました。");
+    setNotice("文書JSONを読み込みました。");
   } catch (error) {
     setNotice(error instanceof SyntaxError ? "JSONを読み込めませんでした。ファイルの内容を確認してください。" : error.message, true);
   } finally {

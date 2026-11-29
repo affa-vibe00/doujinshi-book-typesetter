@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator("#notice")).toContainText("このブラウザー内で処理");
 });
 
-test("用紙設定がプレビュー、出力前チェック、v5 JSONへ反映される", async ({ page }) => {
+test("用紙設定がプレビュー、出力前チェック、現行JSONへ反映される", async ({ page }) => {
   await page.locator('[data-page-setting="widthMm"]').fill("170");
   await page.locator('[data-page-setting="heightMm"]').fill("240");
   await page.locator('[data-page-setting="bleedMm"]').fill("3");
@@ -38,7 +38,7 @@ test("用紙設定がプレビュー、出力前チェック、v5 JSONへ反映�
   });
   await page.getByRole("button", { name: "JSONを保存" }).click();
   const saved = await page.evaluate(async () => JSON.parse(await window.__capturedDownloads.at(-1).text()));
-  expect(saved.formatVersion).toBe(5);
+  expect(saved.formatVersion).toBe(6);
   expect(saved.document.pageSettings).toMatchObject({
     trimSize: { widthMm: 170, heightMm: 240 },
     bleedMm: 3,

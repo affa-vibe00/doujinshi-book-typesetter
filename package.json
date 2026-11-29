@@ -1,4 +1,5 @@
 {
+  "name": "doujinshi-book-typesetter",
   "scripts": {
     "dev": "node scripts/serve-editor.js",
     "install:browsers": "playwright install chromium && node node_modules/@playwright/mcp/node_modules/playwright/cli.js install chromium",

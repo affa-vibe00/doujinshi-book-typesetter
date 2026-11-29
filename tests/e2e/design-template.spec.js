@@ -1,5 +1,4 @@
 const { test, expect } = require("@playwright/test");
-const fs = require("node:fs");
 
 async function readExportedJson(page) {
   return page.evaluate(async () => JSON.parse(await window.__capturedDownloads.at(-1).text()));
@@ -19,7 +18,7 @@ test.beforeEach(async ({ page }) => {
   await page.getByRole("button", { name: "＋ 記事" }).click();
 });
 
-test("構成の違うデザインを複製・編集し、テンプレートJSONとv5文書に保存する", async ({ page }) => {
+test("構成の違うデザインを複製・編集し、テンプレートJSONと現行文書形式に保存する", async ({ page }) => {
   const selector = page.locator("#design-template-select");
   await selector.selectOption("field-notes");
   await expect(page.locator("html")).toHaveAttribute("data-design-header", "centered");
@@ -54,7 +53,7 @@ test("構成の違うデザインを複製・編集し、テンプレートJSON�
 
   await page.getByRole("button", { name: "テンプレートJSONを書出" }).click();
   const designPackage = await readExportedJson(page);
-  expect(designPackage.schemaVersion).toBe(1);
+  expect(designPackage.schemaVersion).toBe(2);
   expect(designPackage.type).toBe("doujin-page-design");
   expect(designPackage.layout.articleColumns).toBe(2);
   expect(designPackage.components.quote).toBe("pull");
@@ -70,34 +69,14 @@ test("構成の違うデザインを複製・編集し、テンプレートJSON�
 
   await page.getByRole("button", { name: "JSONを保存" }).click();
   const savedProject = await readExportedJson(page);
-  expect(savedProject.formatVersion).toBe(5);
+  expect(savedProject.formatVersion).toBe(6);
   expect(savedProject.document.designTemplateId).toBe("custom-template-roundtrip");
   expect(savedProject.customDesignTemplates).toHaveLength(2);
   await selector.selectOption("literary-editorial");
-  await page.locator("#import-file").setInputFiles({ name: "saved-v5.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(savedProject)) });
+  await page.locator("#import-file").setInputFiles({ name: "saved-current.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(savedProject)) });
   await expect(selector).toHaveValue("custom-template-roundtrip");
   await expect(page.locator("html")).toHaveAttribute("data-design-header", "banner");
   await page.getByRole("button", { name: "選択デザインを複製して編集" }).click();
   await expect(selector.locator("option")).toHaveCount(6);
   await expect(page.locator("html")).toHaveAttribute("data-design-header", "banner");
-});
-
-test("v1/v2/v3データをv5へ移行し、旧スタイルIDを内蔵デザインへ対応づける", async ({ page }) => {
-  const selector = page.locator("#design-template-select");
-  for (const filename of ["document-v2.json", "legacy-review-v1.json"]) {
-    await page.locator("#import-file").setInputFiles({
-      name: filename,
-      mimeType: "application/json",
-      buffer: fs.readFileSync(`examples/${filename}`),
-    });
-    await expect(selector).toHaveValue("literary-editorial");
-  }
-  const oldVersion = {
-    formatVersion: 3,
-    document: { title: "旧文書", volume: "", language: "ja", stylePreset: "monochrome", pageSettings: { startPage: 1 } },
-    sections: [],
-  };
-  await page.locator("#import-file").setInputFiles({ name: "v3.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(oldVersion)) });
-  await expect(selector).toHaveValue("field-notes");
-  await expect(page.locator("html")).toHaveAttribute("data-design-columns", "2");
 });

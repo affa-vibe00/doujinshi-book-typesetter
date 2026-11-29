@@ -43,7 +43,7 @@ async function readPackageBody(request) {
 }
 
 async function runGenerator(command, publicationPackage) {
-  const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), "tqdon-pdf-"));
+  const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), "doujinshi-typesetter-pdf-"));
   const inputPath = path.join(tempDir, "publication.tqpub.json");
   const outputPath = path.join(tempDir, "publication.pdf");
   try {
@@ -85,13 +85,13 @@ const server = http.createServer(async (request, response) => {
     if (request.method !== "POST") { response.writeHead(405, { Allow: "POST" }).end("Method not allowed"); return; }
     const requestOrigin = request.headers.origin;
     if (requestOrigin !== "http://127.0.0.1:4173" || request.headers.host !== "127.0.0.1:4173") {
-      sendJson(response, 403, { event: "error", code: "INVALID_ORIGIN", message: "TQDON画面からの停止要求だけを受け付けます。" });
+      sendJson(response, 403, { event: "error", code: "INVALID_ORIGIN", message: "同人誌組版ツール画面からの停止要求だけを受け付けます。" });
       return;
     }
-    sendJson(response, 202, { event: "shutdown", message: "TQDONサーバーを停止します。" });
+    sendJson(response, 202, { event: "shutdown", message: "同人誌組版ツールのサーバーを停止します。" });
     response.once("finish", () => {
       setTimeout(() => {
-        server.close(() => console.log("TQDONサーバーを停止しました。"));
+        server.close(() => console.log("同人誌組版ツールのサーバーを停止しました。"));
       }, 200);
     });
     return;
@@ -152,7 +152,7 @@ server.on("error", async (error) => {
       const response = await fetch("http://127.0.0.1:4173/api/status", { signal: AbortSignal.timeout(1500) });
       const status = await response.json();
       if (status.available && status.generator === "independent-pdf-cli") {
-        console.log("既存のTQDONサーバーを使用します。");
+        console.log("既存の同人誌組版ツールサーバーを使用します。");
         openEditor();
         return;
       }
@@ -163,6 +163,6 @@ server.on("error", async (error) => {
 });
 
 server.listen(4173, "127.0.0.1", () => {
-  console.log(`TQDON server listening at http://127.0.0.1:4173/editor/index.html`);
+  console.log(`Doujinshi Book Typesetter is available at http://127.0.0.1:4173/editor/index.html`);
   if (openEditorOnStart) openEditor();
 });

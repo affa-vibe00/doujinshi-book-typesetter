@@ -1,5 +1,5 @@
 {
-  "packageType": "tqdon-publication",
+  "packageType": "doujinshi-book-publication",
   "packageVersion": 1,
   "sourceFormatVersion": 6,
   "document": {
@@ -307,6 +307,5 @@
       "sha256": "b7e0d299a21bd2009eff27aca5e9508c75ab494de222f96bd0bbe355a8d8ced5",
       "embedding": "subset"
     }
-  ],
-  "migrationWarnings": []
+  ]
 }

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo Starting TQDON server. This window stays open while the server is running.
+echo Starting Doujinshi Book Typesetter server. This window stays open while the server is running.
 echo Press Ctrl+C in this window to stop the server.
 echo.
 node scripts\serve-editor.js --open

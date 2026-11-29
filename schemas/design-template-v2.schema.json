@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "TQDON resolved design template v2",
+  "title": "Doujinshi Book Typesetter resolved design template",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "type", "id", "name", "description", "defaultsVersion", "layout", "geometry", "typography", "tokens", "components"],

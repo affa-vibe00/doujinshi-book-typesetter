@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "TQDON publication package v1",
+  "title": "Doujinshi Book Typesetter publication package",
   "type": "object",
   "additionalProperties": false,
-  "required": ["packageType", "packageVersion", "sourceFormatVersion", "document", "design", "renderContract", "fontManifest", "migrationWarnings"],
+  "required": ["packageType", "packageVersion", "sourceFormatVersion", "document", "design", "renderContract", "fontManifest"],
   "properties": {
-    "packageType": { "const": "tqdon-publication" },
+    "packageType": { "const": "doujinshi-book-publication" },
     "packageVersion": { "const": 1 },
     "sourceFormatVersion": { "const": 6 },
     "document": { "$ref": "#/$defs/document" },
@@ -20,8 +20,7 @@
         "requiredFeatures": { "type": "array", "uniqueItems": true, "items": { "enum": ["review", "column", "interview", "feature", "one-column", "two-column", "embedded-raster-image", "explicit-page-break", "continued-article", "left-binding", "right-binding"] } }
       }
     },
-    "fontManifest": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/font" } },
-    "migrationWarnings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["code", "path", "message"], "properties": { "code": { "type": "string" }, "path": { "type": "string" }, "message": { "type": "string" } } } }
+    "fontManifest": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/font" } }
   },
   "$defs": {
     "imageData": { "type": "string", "pattern": "^data:image/(png|jpeg|webp);base64," },

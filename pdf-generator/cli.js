@@ -116,7 +116,7 @@ function roundDpi(value) {
 
 function validatePackage(pkg) {
   expect(isObject(pkg), "INVALID_PACKAGE", "ルートはJSONオブジェクトである必要があります。");
-  expect(pkg.packageType === "tqdon-publication", "UNSUPPORTED_PACKAGE", "packageTypeはtqdon-publicationである必要があります。", "/packageType");
+  expect(pkg.packageType === "doujinshi-book-publication", "UNSUPPORTED_PACKAGE", "packageTypeはdoujinshi-book-publicationである必要があります。", "/packageType");
   expect(pkg.packageVersion === 1, "UNSUPPORTED_PACKAGE_VERSION", `packageVersion ${String(pkg.packageVersion)} は未対応です。`, "/packageVersion");
   expect(pkg.sourceFormatVersion === 6, "UNSUPPORTED_SOURCE_VERSION", `sourceFormatVersion ${String(pkg.sourceFormatVersion)} は未対応です。`, "/sourceFormatVersion");
   expect(isObject(pkg.document) && pkg.document.formatVersion === 6, "UNSUPPORTED_DOCUMENT_VERSION", "document.formatVersion 6 が必要です。", "/document/formatVersion");
@@ -279,8 +279,6 @@ function validatePackage(pkg) {
   const extraFeatures = [...featureSet].filter((feature) => !requiredFeatures.has(feature));
   expect(missingFeatures.length === 0, "FEATURE_NOT_DECLARED", `文書が使う機能「${missingFeatures[0]}」がrenderContract.requiredFeaturesにありません。`, "/renderContract/requiredFeatures");
   expect(extraFeatures.length === 0, "FEATURE_SET_MISMATCH", `requiredFeaturesの「${extraFeatures[0]}」は文書で使われていません。`, "/renderContract/requiredFeatures");
-  expect(Array.isArray(pkg.migrationWarnings), "INVALID_MIGRATION_WARNINGS", "migrationWarningsは配列である必要があります。", "/migrationWarnings");
-  for (const [index, warning] of pkg.migrationWarnings.entries()) expect(isObject(warning) && [warning.code, warning.path, warning.message].every((value) => typeof value === "string"), "INVALID_MIGRATION_WARNING", "migrationWarningはcode/path/messageが必要です。", `/migrationWarnings/${index}`);
   return { settings, fonts, typography: roleMap, color: resolveToken, imageWarnings };
 }
 
@@ -419,7 +417,7 @@ function createRenderer(pkg, validation, outputPath) {
   const bleed = points(settings.bleedMm);
   const mediaWidth = points(page.widthMm) + 2 * bleed;
   const mediaHeight = points(page.heightMm) + 2 * bleed;
-  const doc = new PDFDocument({ autoFirstPage: false, compress: true, info: { Title: documentInfo.title || "", Author: "TQDON PDF Generator", Subject: "TQDON publication" } });
+  const doc = new PDFDocument({ autoFirstPage: false, compress: true, info: { Title: documentInfo.title || "", Author: "Doujinshi Book Typesetter PDF Generator", Subject: "Doujinshi publication" } });
   const registeredFonts = new Set();
   for (const textStyle of typography.values()) {
     const alias = fontAlias(textStyle);
@@ -444,7 +442,7 @@ function createRenderer(pkg, validation, outputPath) {
 
   function startPage(section) {
     const pageNumber = settings.startPage + pages.length;
-    if (process.env.TQDON_DEBUG) process.stderr.write(`page ${pageNumber}: ${section.id}\n`);
+    if (process.env.DBT_DEBUG) process.stderr.write(`page ${pageNumber}: ${section.id}\n`);
     const pageOffset = pageNumber - settings.startPage;
     const insideOnLeft = settings.binding === "left" ? pageOffset % 2 === 1 : pageOffset % 2 === 0;
     const leftMm = insideOnLeft ? settings.marginsMm.inside : settings.marginsMm.outside;
@@ -973,7 +971,7 @@ async function main(args) {
   if (!["validate", "render"].includes(command) || !inputPath) throw new PackageError("USAGE", usage());
   const { pkg, validation, resolved } = await readPackage(inputPath);
   if (command === "validate") {
-    emit({ event: "validated", input: resolved, packageVersion: pkg.packageVersion, sourceFormatVersion: pkg.sourceFormatVersion, sections: pkg.document.sections.length, fonts: [...validation.fonts.keys()], warnings: pkg.migrationWarnings, imagePreflightWarnings: validation.imageWarnings });
+    emit({ event: "validated", input: resolved, packageVersion: pkg.packageVersion, sourceFormatVersion: pkg.sourceFormatVersion, sections: pkg.document.sections.length, fonts: [...validation.fonts.keys()], imagePreflightWarnings: validation.imageWarnings });
     return;
   }
   const outputIndex = rest.indexOf("--output");
@@ -982,11 +980,11 @@ async function main(args) {
   if (path.extname(outputPath).toLowerCase() !== ".pdf") throw new PackageError("INVALID_OUTPUT", "出力先の拡張子は.pdfにしてください。", outputPath);
   const renderer = createRenderer(pkg, validation, outputPath);
   const pages = await renderer.finish();
-  emit({ event: "rendered", input: resolved, output: outputPath, pages, warnings: pkg.migrationWarnings, imagePreflightWarnings: renderer.imageWarnings, limitations: ["PDF/Xなし", "CMYK変換なし", "日本語禁則は初期近似ルール", "WebP画像は未対応"] });
+  emit({ event: "rendered", input: resolved, output: outputPath, pages, imagePreflightWarnings: renderer.imageWarnings, limitations: ["PDF/Xなし", "CMYK変換なし", "日本語禁則は初期近似ルール", "WebP画像は未対応"] });
 }
 
 main(process.argv.slice(2)).catch((error) => {
-  if (process.env.TQDON_DEBUG) process.stderr.write(`${error.stack}\n`);
+  if (process.env.DBT_DEBUG) process.stderr.write(`${error.stack}\n`);
   const record = { event: "error", code: error.code ?? "GENERATOR_ERROR", message: error.message, file: error.file ?? "", path: error.pointer ?? "" };
   emit(record, true);
   process.exitCode = error.code === "USAGE" ? 1 : 2;
