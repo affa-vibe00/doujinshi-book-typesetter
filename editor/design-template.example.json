@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "type": "doujin-page-design",
+  "id": "custom-field-journal",
+  "name": "フィールドジャーナル",
+  "description": "中央見出しと二段組を使う読み物向けの例です。",
+  "layout": {
+    "header": "centered",
+    "articleColumns": 2
+  },
+  "components": {
+    "reviewCard": "plain",
+    "heading": "index",
+    "quote": "pull",
+    "image": "captioned",
+    "qa": "minimal",
+    "footer": "quiet"
+  },
+  "colors": {
+    "ink": "#26313b",
+    "muted": "#62717b",
+    "line": "#cbd4d8",
+    "paper": "#FFFFFF",
+    "canvas": "#edf1f2",
+    "accent": "#315e78",
+    "accentSoft": "#e5eef2",
+    "warm": "#ad7232",
+    "danger": "#9e3d3d"
+  },
+  "typography": {
+    "body": { "fontId": "noto-sans-jp", "weight": 400 },
+    "title": { "fontId": "noto-serif-jp", "weight": 700 },
+    "heading1": { "fontId": "noto-serif-jp", "weight": 700 },
+    "heading2": { "fontId": "mplus-2", "weight": 600 },
+    "label": { "fontId": "mplus-1-code", "weight": 600 },
+    "caption": { "fontId": "noto-sans-jp", "weight": 400 },
+    "folio": { "fontId": "mplus-1-code", "weight": 400 }
+  }
+}

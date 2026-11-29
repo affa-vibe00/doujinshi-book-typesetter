@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "dev": "node scripts/serve-editor.js",
+    "install:browsers": "playwright install chromium && node node_modules/@playwright/mcp/node_modules/playwright/cli.js install chromium",
+    "test:e2e": "playwright test",
+    "pdf:validate": "node pdf-generator/cli.js validate",
+    "pdf:render": "node pdf-generator/cli.js render"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.84",
+    "@playwright/test": "^1.65.0"
+  },
+  "dependencies": {
+    "fontkit": "^3.0.0",
+    "pdfkit": "^0.20.2"
+  }
+}

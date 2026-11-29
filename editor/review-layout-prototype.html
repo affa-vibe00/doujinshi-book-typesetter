@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>楽曲レビュー組版プロトタイプ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202523;
+      --muted: #69716c;
+      --line: #d7ddd8;
+      --paper: #fffefa;
+      --accent: #267669;
+      --accent-light: #eaf3ef;
+      --warm: #d06b48;
+    }
+    * { box-sizing: border-box; }
+    html { background: #e9ece9; }
+    body {
+      margin: 0;
+      padding: 28px;
+      color: var(--ink);
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sheet {
+      width: 148mm;
+      height: 210mm;
+      margin: 0 auto;
+      padding: 12mm 12mm 10mm;
+      background: var(--paper);
+      box-shadow: 0 10px 40px #26332e24;
+      display: flex;
+      flex-direction: column;
+    }
+    .page-head { margin-bottom: 5mm; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font: 700 8pt/1.2 Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 17mm; height: 1px; background: var(--accent); }
+    h1 { margin: 2.5mm 0 1.2mm; font-size: 19pt; line-height: 1.25; font-weight: 600; letter-spacing: .05em; }
+    .intro { margin: 0; color: var(--muted); font-size: 8.2pt; line-height: 1.65; }
+    .cards { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 3.1mm; flex: 1; min-height: 0; }
+    .review {
+      position: relative;
+      padding: 3.2mm 3.6mm 3mm;
+      border: 1px solid var(--line);
+      border-left: 2.1mm solid var(--accent);
+      border-radius: 1.7mm;
+      display: grid;
+      grid-template-columns: 1fr 16mm;
+      grid-template-rows: auto auto auto auto minmax(0, 1fr);
+      column-gap: 3mm;
+      min-height: 0;
+    }
+    .review-head { grid-column: 1; display: flex; align-items: baseline; gap: 2.2mm; min-width: 0; }
+    .number { flex: none; color: var(--warm); font: 700 7.5pt/1 Arial, sans-serif; letter-spacing: .07em; }
+    h2 { margin: 0; font-size: 12pt; line-height: 1.35; font-weight: 600; letter-spacing: .01em; }
+    .artist { grid-column: 1; margin: .6mm 0 1.5mm 8mm; color: var(--muted); font-size: 8pt; line-height: 1.4; }
+    .facts { grid-column: 1; margin: 0 0 1.7mm 8mm; display: flex; flex-wrap: wrap; gap: 1mm 4mm; color: #47514b; font-size: 7.2pt; line-height: 1.4; }
+    .facts span { white-space: nowrap; }
+    .facts b { color: #87918b; font: 700 6.1pt/1.4 Arial, sans-serif; letter-spacing: .06em; margin-right: 1mm; }
+    .tags { grid-column: 1; display: flex; flex-wrap: wrap; gap: 1mm; margin: 0 0 2mm 8mm; }
+    .tag { padding: .65mm 1.7mm; background: var(--accent-light); color: #276b60; border-radius: 8mm; font-size: 6.7pt; line-height: 1.25; }
+    .comment { grid-column: 1 / -1; grid-row: 5; margin: 0; padding: 2.1mm 0 0 8mm; border-top: 1px solid #e6eae6; font-size: 8.25pt; line-height: 1.68; letter-spacing: .01em; }
+    .link-box {
+      grid-column: 2; grid-row: 1 / 5; align-self: start;
+      width: 16mm; height: 16mm; border: 1px solid #c5d2ca; border-radius: 1mm;
+      display: grid; place-content: center; text-align: center; background: #f6f9f6;
+      color: var(--accent); text-decoration: none;
+    }
+    .link-icon { font: 700 8pt/1 Arial, sans-serif; letter-spacing: .05em; }
+    .link-label { max-width: 14mm; margin-top: 1mm; color: var(--muted); font: 5.7pt/1.2 Arial, sans-serif; }
+    .difficulty { color: var(--warm); font-weight: 600; }
+    .page-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 3mm; padding-top: 2mm; border-top: 1px solid var(--line); color: #8a928d; font: 6.5pt/1 Arial, sans-serif; letter-spacing: .08em; }
+    .page-foot strong { color: var(--accent); font-weight: 700; }
+    .screen-note { width: 148mm; margin: 12px auto 0; color: #53615a; text-align: center; font: 13px/1.6 "Yu Gothic UI", sans-serif; }
+    @media screen and (max-width: 640px) {
+      body { padding: 10px; }
+      .sheet { transform-origin: top left; }
+      .screen-note { width: min(100%, 148mm); }
+    }
+    @page { size: A5 portrait; margin: 0; }
+    @media print {
+      html, body { width: 148mm; height: 210mm; padding: 0; margin: 0; background: white; }
+      .sheet { margin: 0; box-shadow: none; }
+      .screen-note { display: none; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet" aria-label="A5楽曲レビュー見本">
+    <header class="page-head">
+      <div class="eyebrow">LISTENING NOTES <span>·</span> 2025 WINTER</div>
+      <h1>おすすめ楽曲紹介</h1>
+      <p class="intro">イベントで出会った作品から、耳に残った音や聴きどころを紹介します。</p>
+    </header>
+
+    <section class="cards" aria-label="レビュー">
+      <article class="review">
+        <div class="review-head"><span class="number">01</span><h2>The Candy House</h2></div>
+        <p class="artist">mew</p>
+        <p class="facts"><span><b>EVENT</b> M3-2025秋</span><span><b>CIRCLE</b> mew</span><span><b>入手</b> <i class="difficulty">★☆☆</i></span></p>
+        <div class="tags"><span class="tag">中毒性</span><span class="tag">エレクトロポップ</span><span class="tag">ホーリーライズ</span></div>
+        <p class="comment">甘い夢みたいな旋律の奥に、少し危ういエレクトロポップが覗く一枚。ツインボーカルの掛け合いと、ループするリズムが心地よく、気づけば何度も再生してしまいます。</p>
+        <a class="link-box" href="#" aria-label="試聴・頒布ページへのリンク">
+          <span class="link-icon">QR</span><span class="link-label">作品ページ</span>
+        </a>
+      </article>
+
+      <article class="review">
+        <div class="review-head"><span class="number">02</span><h2>ふしぎ巡り合う旅</h2></div>
+        <p class="artist">水里 feat. ruha <span style="color:#a0a7a2">·</span> Aqua Piece</p>
+        <p class="facts"><span><b>EVENT</b> M3-2025秋</span><span><b>ALBUM</b> 見習い魔法使いの旅</span><span><b>入手</b> <i class="difficulty">★☆☆</i></span></p>
+        <div class="tags"><span class="tag">ケルト音楽</span><span class="tag">ファンタジー</span><span class="tag">軽快</span></div>
+        <p class="comment">ケルト音楽の軽やかな旋律と、ファンタジーらしい笛の音色が印象的。旅の始まりを思わせる弾むリズムに、物語の景色がすっと広がります。ゲーム音楽が好きな人にもすすめたい一曲です。</p>
+        <a class="link-box" href="#" aria-label="試聴・頒布ページへのリンク">
+          <span class="link-icon">QR</span><span class="link-label">作品ページ</span>
+        </a>
+      </article>
+
+      <article class="review">
+        <div class="review-head"><span class="number">03</span><h2>あの夏の日</h2></div>
+        <p class="artist">NO.1P <span style="color:#a0a7a2">·</span> stellaris.</p>
+        <p class="facts"><span><b>EVENT</b> M3-2025秋</span><span><b>ALBUM</b> Recollection</span><span><b>入手</b> <i class="difficulty">★☆☆</i></span></p>
+        <div class="tags"><span class="tag">ポップス</span><span class="tag">男性ボーカル</span><span class="tag">ノスタルジック</span></div>
+        <p class="comment">ギターとピアノを中心に描かれる、懐かしく澄んだミドルチューン。丁寧に重ねられた音が、夏の記憶をそっと呼び起こします。派手さよりも、曲の世界に自然と浸れるところが魅力です。</p>
+        <a class="link-box" href="#" aria-label="試聴・頒布ページへのリンク">
+          <span class="link-icon">QR</span><span class="link-label">作品ページ</span>
+        </a>
+      </article>
+    </section>
+
+    <footer class="page-foot"><span><strong>同人音楽派！</strong>　VOL.3</span><span>REVIEW　 /　 12</span></footer>
+  </main>
+  <p class="screen-note">A5・1ページ3件の組版案です。ブラウザーの印刷から、A5サイズでPDFにできます。</p>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TQDON publication package v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["packageType", "packageVersion", "sourceFormatVersion", "document", "design", "renderContract", "fontManifest", "migrationWarnings"],
+  "properties": {
+    "packageType": { "const": "tqdon-publication" },
+    "packageVersion": { "const": 1 },
+    "sourceFormatVersion": { "const": 6 },
+    "document": { "$ref": "#/$defs/document" },
+    "design": { "$ref": "design-template-v2.schema.json" },
+    "renderContract": {
+      "type": "object", "additionalProperties": false, "required": ["contractVersion", "lengthUnit", "fontSizeUnit", "lineBreak", "kinsoku", "columnFlow", "blockFlow", "pageOrder", "bleedBox", "requiredFeatures"],
+      "properties": {
+        "contractVersion": { "const": 1 }, "lengthUnit": { "const": "mm" }, "fontSizeUnit": { "const": "pt" },
+        "lineBreak": { "const": "unicode-linebreak-ja-v1" }, "kinsoku": { "const": "ja-standard-v1" },
+        "columnFlow": { "const": "top-to-bottom-left-to-right" }, "blockFlow": { "const": "keep-block-with-caption-v1" },
+        "pageOrder": { "const": "document-order-v1" }, "bleedBox": { "const": "trim-plus-bleed-all-sides-v1" },
+        "requiredFeatures": { "type": "array", "uniqueItems": true, "items": { "enum": ["review", "column", "interview", "feature", "one-column", "two-column", "embedded-raster-image", "explicit-page-break", "continued-article", "left-binding", "right-binding"] } }
+      }
+    },
+    "fontManifest": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/font" } },
+    "migrationWarnings": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["code", "path", "message"], "properties": { "code": { "type": "string" }, "path": { "type": "string" }, "message": { "type": "string" } } } }
+  },
+  "$defs": {
+    "imageData": { "type": "string", "pattern": "^data:image/(png|jpeg|webp);base64," },
+    "pageSettings": {
+      "type": "object", "additionalProperties": false, "required": ["trimSize", "bleedMm", "marginsMm", "binding", "colorMode", "startPage", "printProfileId", "minSafeMarginMm", "colorResolutionDpi", "monochromeResolutionDpi"],
+      "properties": {
+        "trimSize": { "type": "object", "additionalProperties": false, "required": ["widthMm", "heightMm"], "properties": { "widthMm": { "type": "number", "minimum": 50, "maximum": 500 }, "heightMm": { "type": "number", "minimum": 50, "maximum": 500 } } },
+        "bleedMm": { "type": "number", "minimum": 0, "maximum": 20 },
+        "marginsMm": { "type": "object", "additionalProperties": false, "required": ["inside", "outside", "top", "bottom"], "properties": { "inside": { "type": "number", "minimum": 0, "maximum": 100 }, "outside": { "type": "number", "minimum": 0, "maximum": 100 }, "top": { "type": "number", "minimum": 0, "maximum": 100 }, "bottom": { "type": "number", "minimum": 0, "maximum": 100 } } },
+        "binding": { "enum": ["left", "right"] }, "colorMode": { "enum": ["unspecified", "color", "monochrome"] }, "startPage": { "type": "integer", "minimum": 1 },
+        "printProfileId": { "type": "string" }, "minSafeMarginMm": { "type": "number", "minimum": 0, "maximum": 50 }, "colorResolutionDpi": { "type": "integer", "minimum": 72, "maximum": 1200 }, "monochromeResolutionDpi": { "type": "integer", "minimum": 72, "maximum": 1200 }
+      }
+    },
+    "document": {
+      "type": "object", "additionalProperties": false, "required": ["formatVersion", "document", "sections", "customDesignTemplates"],
+      "properties": {
+        "formatVersion": { "const": 6 },
+        "document": { "type": "object", "additionalProperties": false, "required": ["title", "volume", "language", "designTemplateId", "pageSettings"], "properties": { "title": { "type": "string" }, "volume": { "type": "string" }, "language": { "type": "string" }, "designTemplateId": { "type": "string" }, "pageSettings": { "$ref": "#/$defs/pageSettings" } } },
+        "customDesignTemplates": { "type": "array", "items": { "$ref": "design-template-v2.schema.json" } },
+        "sections": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object", "additionalProperties": false,
+                "required": ["id", "type", "title", "template", "reviewLayout", "header", "items"],
+                "properties": {
+                  "id": { "type": "string" }, "type": { "const": "review" }, "title": { "type": "string" }, "template": { "const": "review" },
+                  "reviewLayout": { "type": "object", "required": ["pattern", "rows", "columns"], "properties": { "pattern": { "enum": ["grid", "feature"] }, "rows": { "type": "integer", "minimum": 2, "maximum": 4 }, "columns": { "type": "integer", "minimum": 1, "maximum": 2 } } },
+                  "header": { "type": "object" },
+                  "items": { "type": "array", "items": { "type": "object", "properties": { "qrImage": { "$ref": "#/$defs/imageData" } } } }
+                }
+              },
+              {
+                "type": "object", "additionalProperties": false,
+                "required": ["id", "type", "title", "template", "blocks"],
+                "properties": {
+                  "id": { "type": "string" }, "type": { "const": "article" }, "title": { "type": "string" }, "template": { "enum": ["column", "interview", "feature"] },
+                  "blocks": { "type": "array", "items": { "type": "object", "properties": { "type": { "enum": ["heading", "paragraph", "quote", "image", "caption", "qa"] }, "src": { "$ref": "#/$defs/imageData" } } } }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "font": {
+      "type": "object", "additionalProperties": false, "required": ["fontId", "family", "style", "version", "license", "licenseUrl", "sha256", "embedding"],
+      "properties": { "fontId": { "type": "string" }, "family": { "type": "string" }, "style": { "type": "string" }, "version": { "type": "string" }, "license": { "type": "string" }, "licenseUrl": { "type": "string", "format": "uri" }, "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }, "embedding": { "const": "subset" } }
+    }
+  }
+}

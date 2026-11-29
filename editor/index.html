@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同人誌本文・レビュー組版</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="app-kicker">DOUJIN MUSIC · EDITORIAL TOOL</p>
+      <h1>本文・レビュー組版</h1>
+      <p class="app-description">セクション順、紙面設定と出力前の確認項目を編集します。</p>
+    </div>
+    <div class="toolbar" aria-label="ファイル操作">
+      <button class="button button-secondary" id="import-button" type="button">JSONを読み込む</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+      <button class="button button-secondary" id="export-button" type="button">JSONを保存</button>
+      <button class="button button-secondary" id="export-package-button" type="button">PDF用パッケージ</button>
+      <button class="button button-secondary" id="validate-pdf-button" type="button" disabled>PDF生成器で検証</button>
+      <button class="button button-primary" id="generate-pdf-button" type="button" disabled>PDFを生成</button>
+      <button class="button button-primary" id="print-button" type="button">印刷 / PDF</button>
+      <button class="button button-secondary button-stop-server" id="stop-server-button" type="button" disabled>サーバー停止</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="design-sidebar" aria-labelledby="design-heading">
+      <div class="sidebar-heading">
+        <p class="section-kicker">DESIGN & PRINT</p>
+        <h2 id="design-heading">デザイン・印刷設定</h2>
+      </div>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">DOCUMENT</p>
+          <h3>文書設定</h3>
+        </div>
+      </div>
+      <fieldset class="settings">
+        <div class="field-grid">
+          <label class="field">
+            <span>誌名</span>
+            <input data-document-field="title" type="text" maxlength="40">
+          </label>
+          <label class="field">
+            <span>巻・号</span>
+            <input data-document-field="volume" type="text" maxlength="24">
+          </label>
+          <label class="field">
+            <span>開始ページ番号</span>
+            <input data-page-setting="startPage" type="number" min="1" max="999">
+          </label>
+          <label class="field">
+            <span>仕上がり幅 (mm)</span>
+            <input data-page-setting="widthMm" type="number" min="50" max="500" step="0.1">
+          </label>
+          <label class="field">
+            <span>仕上がり高さ (mm)</span>
+            <input data-page-setting="heightMm" type="number" min="50" max="500" step="0.1">
+          </label>
+          <label class="field">
+            <span>塗り足し (mm)</span>
+            <input data-page-setting="bleedMm" type="number" min="0" max="20" step="0.1">
+          </label>
+          <label class="field">
+            <span>綴じ方向</span>
+            <select data-page-setting="binding">
+              <option value="left">左綴じ</option>
+              <option value="right">右綴じ</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>本文カラー方式</span>
+            <select data-page-setting="colorMode">
+              <option value="unspecified">未指定</option>
+              <option value="monochrome">モノクロ</option>
+              <option value="color">カラー</option>
+            </select>
+            <span class="field-hint">モノクロを選ぶとプレビュー・印刷・PDFをグレースケール化します。</span>
+          </label>
+          <label class="field field-wide">
+            <span>印刷仕様プロファイル</span>
+            <select data-page-setting="printProfileId" id="print-profile-select"></select>
+          </label>
+          <label class="field">
+            <span>断裁安全域の目安 (mm)</span>
+            <input data-page-setting="minSafeMarginMm" type="number" min="0" max="50" step="0.1">
+          </label>
+          <label class="field">
+            <span>カラー画像の解像度目安 (dpi)</span>
+            <input data-page-setting="colorResolutionDpi" type="number" min="72" max="1200" step="1">
+          </label>
+          <label class="field">
+            <span>モノクロ画像の解像度目安 (dpi)</span>
+            <input data-page-setting="monochromeResolutionDpi" type="number" min="72" max="1200" step="1">
+          </label>
+          <label class="field">
+            <span>内側（のど）余白 (mm)</span>
+            <input data-page-setting="insideMm" type="number" min="0" max="100" step="0.1">
+          </label>
+          <label class="field">
+            <span>外側余白 (mm)</span>
+            <input data-page-setting="outsideMm" type="number" min="0" max="100" step="0.1">
+          </label>
+          <label class="field">
+            <span>上余白 (mm)</span>
+            <input data-page-setting="topMm" type="number" min="0" max="100" step="0.1">
+          </label>
+          <label class="field">
+            <span>下余白 (mm)</span>
+            <input data-page-setting="bottomMm" type="number" min="0" max="100" step="0.1">
+          </label>
+          <label class="field field-wide">
+            <span>デザインテンプレート</span>
+            <select id="design-template-select"></select>
+          </label>
+        </div>
+        <p id="print-profile-note" class="settings-note"></p>
+        <div class="design-template-actions">
+          <button class="button button-small" id="duplicate-design-template" type="button">選択デザインを複製して編集</button>
+          <button class="button button-small" id="import-design-template" type="button">テンプレートJSONを読込</button>
+          <button class="button button-small" id="export-design-template" type="button">テンプレートJSONを書出</button>
+          <input id="design-template-file" type="file" accept="application/json,.json" hidden>
+        </div>
+        <div id="design-template-editor" class="design-template-editor"></div>
+        <p class="settings-note">プロファイルは目安値です。PDFのページ寸法に塗り足し分を含めますが、文字や画像を裁ち落とし領域まで拡張しません。PDF/X・CMYK変換は行いません。</p>
+      </fieldset>
+    </aside>
+    <section class="editor" aria-labelledby="editor-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">CONTENT</p>
+          <h2 id="editor-heading">内容編集</h2>
+        </div>
+        <div class="section-add-actions">
+          <button class="button button-secondary" id="add-review-section" type="button">＋ レビュー</button>
+          <button class="button button-secondary" id="add-article-section" type="button">＋ 記事</button>
+        </div>
+      </div>
+      <div id="section-list" class="section-list"></div>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      <p id="pdf-cli-status" class="settings-note" role="status" aria-live="polite">PDF生成器に接続しています…</p>
+    </section>
+    <section class="preview-panel" aria-labelledby="preview-heading">
+      <section class="preflight-panel" aria-labelledby="preflight-heading">
+        <div class="preflight-heading"><h2 id="preflight-heading">出力前チェック</h2><span id="preflight-status" class="preflight-status">確認中</span></div>
+        <ul id="preflight-list" class="preflight-list" aria-live="polite"></ul>
+      </section>
+      <div class="preview-toolbar">
+        <div>
+          <p class="section-kicker">SPREAD PREVIEW</p>
+          <h2 id="preview-heading">左綴じ見開き</h2>
+        </div>
+        <span id="page-count" class="page-count">0ページ</span>
+      </div>
+      <div id="preview-frame" class="preview-frame" aria-label="左綴じの見開きプレビュー">
+        <div id="preview-spreads" class="preview-spreads" aria-live="polite"></div>
+        <div id="print-pages" class="print-pages" aria-hidden="true"></div>
+      </div>
+      <p class="preview-hint">文書のページ順に、左ページから右ページへ配置します。記事はブロック単位で改ページします。</p>
+    </section>
+  </main>
+</body>
+</html>

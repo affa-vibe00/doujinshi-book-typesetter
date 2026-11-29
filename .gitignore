@@ -1,0 +1,15 @@
+# Local scratch and editor files
+*.bak
+*.tmp
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Future local development outputs
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+out/

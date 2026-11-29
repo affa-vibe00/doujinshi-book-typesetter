@@ -1,0 +1,304 @@
+{
+  "packageType": "tqdon-publication",
+  "packageVersion": 1,
+  "sourceFormatVersion": 6,
+  "document": {
+    "formatVersion": 6,
+    "document": {
+      "title": "サンプル誌",
+      "volume": "VOL.1",
+      "language": "ja",
+      "designTemplateId": "literary-editorial",
+      "pageSettings": {
+        "trimSize": {
+          "widthMm": 148,
+          "heightMm": 210
+        },
+        "bleedMm": 3,
+        "marginsMm": {
+          "inside": 12,
+          "outside": 12,
+          "top": 10,
+          "bottom": 10
+        },
+        "binding": "left",
+        "colorMode": "unspecified",
+        "startPage": 1,
+        "printProfileId": "standard",
+        "minSafeMarginMm": 5,
+        "colorResolutionDpi": 350,
+        "monochromeResolutionDpi": 600
+      }
+    },
+    "customDesignTemplates": [],
+    "sections": [
+      {
+        "id": "review-1",
+        "type": "review",
+        "title": "レビュー",
+        "template": "review",
+        "reviewLayout": {
+          "pattern": "grid",
+          "rows": 3,
+          "columns": 1
+        },
+        "header": {
+          "kicker": "SAMPLE",
+          "intro": "紹介文"
+        },
+        "items": [
+          {
+            "title": "曲名",
+            "artist": "作家",
+            "circle": "サークル",
+            "event": "",
+            "album": "",
+            "difficulty": "—",
+            "tags": [],
+            "comment": "レビュー本文",
+            "url": ""
+          }
+        ]
+      },
+      {
+        "id": "article-1",
+        "type": "article",
+        "title": "記事",
+        "template": "column",
+        "blocks": [
+          {
+            "id": "heading-1",
+            "type": "heading",
+            "level": 1,
+            "text": "見出し",
+            "breakBefore": false
+          },
+          {
+            "id": "paragraph-1",
+            "type": "paragraph",
+            "text": "日本語の本文をPDFへ配置します。折り返しと禁則の基本動作を確認するためのサンプルです。"
+          },
+          {
+            "id": "quote-1",
+            "type": "quote",
+            "text": "一歩ずつページを作る。",
+            "attribution": "編集部"
+          },
+          {
+            "id": "image-1",
+            "type": "image",
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0YUAAAAASUVORK5CYII=",
+            "alt": "小さな画像"
+          },
+          {
+            "id": "caption-1",
+            "type": "caption",
+            "text": "画像キャプション"
+          },
+          {
+            "id": "qa-1",
+            "type": "qa",
+            "question": "質問",
+            "answer": "回答"
+          }
+        ]
+      }
+    ]
+  },
+  "design": {
+    "schemaVersion": 2,
+    "type": "doujin-page-design",
+    "id": "literary-editorial",
+    "name": "文芸誌・縦の流れ",
+    "description": "解決済みのサンプルデザイン",
+    "defaultsVersion": "design-v2-defaults-1",
+    "layout": {
+      "header": "rule",
+      "articleColumns": 1,
+      "columnGapMm": 6
+    },
+    "geometry": {
+      "headerHeightMm": 18,
+      "contentInsetMm": 0,
+      "componentGapMm": 3,
+      "reviewGridGapMm": 3,
+      "footerHeightMm": 8
+    },
+    "typography": {
+      "body": {
+        "fontId": "noto-sans-jp",
+        "weight": 400,
+        "sizePt": 9,
+        "lineHeightPt": 14,
+        "letterSpacingPt": 0,
+        "align": "start",
+        "kinsoku": "ja-standard-v1"
+      },
+      "title": {
+        "fontId": "noto-serif-jp",
+        "weight": 700,
+        "sizePt": 22,
+        "lineHeightPt": 28,
+        "letterSpacingPt": 0.2,
+        "align": "start",
+        "kinsoku": "ja-standard-v1"
+      },
+      "caption": {
+        "fontId": "noto-sans-jp",
+        "weight": 400,
+        "sizePt": 7,
+        "lineHeightPt": 10,
+        "letterSpacingPt": 0,
+        "align": "start",
+        "kinsoku": "ja-standard-v1"
+      }
+    },
+    "tokens": {
+      "ink": "#202523",
+      "muted": "#65716A",
+      "line": "#D8DFDA",
+      "paper": "#FFFEFA",
+      "accent": "#267669",
+      "spaceSmall": 2,
+      "borderThin": 0.2,
+      "disabledAlpha": 0.45
+    },
+    "components": {
+      "pageHeader": {
+        "variant": "rule",
+        "textRole": "title",
+        "background": "paper",
+        "foreground": "ink",
+        "borderColor": "line",
+        "borderWidthMm": 0.2,
+        "paddingMm": 2,
+        "marginMm": 0
+      },
+      "reviewCard": {
+        "variant": "rail",
+        "textRole": "body",
+        "background": "paper",
+        "foreground": "ink",
+        "borderColor": "accent",
+        "borderWidthMm": 0.6,
+        "paddingMm": 3,
+        "marginMm": 0
+      },
+      "heading": {
+        "variant": "rule",
+        "textRole": "title",
+        "background": "paper",
+        "foreground": "ink",
+        "borderColor": "line",
+        "borderWidthMm": 0.2,
+        "paddingMm": 1,
+        "marginMm": 0
+      },
+      "body": {
+        "variant": "plain",
+        "textRole": "body",
+        "background": "paper",
+        "foreground": "ink",
+        "borderColor": "line",
+        "borderWidthMm": 0,
+        "paddingMm": 0,
+        "marginMm": 0
+      },
+      "quote": {
+        "variant": "rail",
+        "textRole": "body",
+        "background": "paper",
+        "foreground": "muted",
+        "borderColor": "accent",
+        "borderWidthMm": 0.6,
+        "paddingMm": 3,
+        "marginMm": 0
+      },
+      "image": {
+        "variant": "frame",
+        "textRole": "caption",
+        "background": "paper",
+        "foreground": "ink",
+        "borderColor": "line",
+        "borderWidthMm": 0.2,
+        "paddingMm": 1,
+        "marginMm": 0,
+        "fit": "contain",
+        "positionX": 0.5,
+        "positionY": 0.5
+      },
+      "caption": {
+        "variant": "plain",
+        "textRole": "caption",
+        "background": "paper",
+        "foreground": "muted",
+        "borderColor": "line",
+        "borderWidthMm": 0,
+        "paddingMm": 0,
+        "marginMm": 0
+      },
+      "qa": {
+        "variant": "card",
+        "textRole": "body",
+        "background": "paper",
+        "foreground": "ink",
+        "borderColor": "line",
+        "borderWidthMm": 0.2,
+        "paddingMm": 3,
+        "marginMm": 0
+      },
+      "footer": {
+        "variant": "line",
+        "textRole": "caption",
+        "background": "paper",
+        "foreground": "muted",
+        "borderColor": "line",
+        "borderWidthMm": 0.2,
+        "paddingMm": 1,
+        "marginMm": 0
+      }
+    }
+  },
+  "renderContract": {
+    "contractVersion": 1,
+    "lengthUnit": "mm",
+    "fontSizeUnit": "pt",
+    "lineBreak": "unicode-linebreak-ja-v1",
+    "kinsoku": "ja-standard-v1",
+    "columnFlow": "top-to-bottom-left-to-right",
+    "blockFlow": "keep-block-with-caption-v1",
+    "pageOrder": "document-order-v1",
+    "bleedBox": "trim-plus-bleed-all-sides-v1",
+    "requiredFeatures": [
+      "review",
+      "one-column",
+      "left-binding",
+      "column",
+      "continued-article",
+      "embedded-raster-image"
+    ]
+  },
+  "fontManifest": [
+    {
+      "fontId": "noto-sans-jp",
+      "family": "Noto Sans JP",
+      "style": "Regular",
+      "version": "2.04;241114210129;non-release",
+      "license": "SIL-OFL-1.1",
+      "licenseUrl": "https://scripts.sil.org/OFL",
+      "sha256": "5113756f8a3b5d01b2211025e267c50121e3b36f465b7bbaf3cdaf4c3430bfd0",
+      "embedding": "subset"
+    },
+    {
+      "fontId": "noto-serif-jp",
+      "family": "Noto Serif JP",
+      "style": "Regular",
+      "version": "2.02;241114204555;non-release",
+      "license": "SIL-OFL-1.1",
+      "licenseUrl": "https://scripts.sil.org/OFL",
+      "sha256": "b7e0d299a21bd2009eff27aca5e9508c75ab494de222f96bd0bbe355a8d8ced5",
+      "embedding": "subset"
+    }
+  ],
+  "migrationWarnings": []
+}

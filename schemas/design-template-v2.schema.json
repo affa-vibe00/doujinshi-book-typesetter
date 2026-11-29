@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TQDON resolved design template v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "type", "id", "name", "description", "defaultsVersion", "layout", "geometry", "typography", "tokens", "components"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "type": { "const": "doujin-page-design" },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{2,63}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 48 },
+    "description": { "type": "string", "maxLength": 180 },
+    "defaultsVersion": { "const": "design-v2-defaults-1" },
+    "layout": {
+      "type": "object", "additionalProperties": false, "required": ["header", "articleColumns", "columnGapMm"],
+      "properties": { "header": { "enum": ["rule", "centered", "banner"] }, "articleColumns": { "enum": [1, 2] }, "columnGapMm": { "$ref": "#/$defs/mm" } }
+    },
+    "geometry": {
+      "type": "object", "additionalProperties": false, "required": ["headerHeightMm", "contentInsetMm", "componentGapMm", "reviewGridGapMm", "footerHeightMm"],
+      "properties": { "headerHeightMm": { "$ref": "#/$defs/mm" }, "contentInsetMm": { "$ref": "#/$defs/mm" }, "componentGapMm": { "$ref": "#/$defs/mm" }, "reviewGridGapMm": { "$ref": "#/$defs/mm" }, "footerHeightMm": { "$ref": "#/$defs/mm" } }
+    },
+    "typography": {
+      "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/$defs/typeStyle" }
+    },
+    "tokens": {
+      "type": "object", "minProperties": 1, "additionalProperties": false,
+      "patternProperties": { "^[a-z][a-zA-Z0-9]*$": { "oneOf": [{ "$ref": "#/$defs/color" }, { "$ref": "#/$defs/mm" }, { "type": "number", "minimum": 0, "maximum": 1 }] } }
+    },
+    "components": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pageHeader", "reviewCard", "heading", "body", "quote", "image", "caption", "qa", "footer"],
+      "properties": {
+        "pageHeader": { "$ref": "#/$defs/component" }, "reviewCard": { "$ref": "#/$defs/component" },
+        "heading": { "$ref": "#/$defs/component" }, "body": { "$ref": "#/$defs/component" },
+        "quote": { "$ref": "#/$defs/component" }, "image": { "$ref": "#/$defs/imageComponent" },
+        "caption": { "$ref": "#/$defs/component" }, "qa": { "$ref": "#/$defs/component" }, "footer": { "$ref": "#/$defs/component" }
+      }
+    }
+  },
+  "$defs": {
+    "mm": { "type": "number", "minimum": 0, "maximum": 500 },
+    "pt": { "type": "number", "minimum": 0, "maximum": 288 },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "typeStyle": {
+      "type": "object", "additionalProperties": false, "required": ["fontId", "weight", "sizePt", "lineHeightPt", "letterSpacingPt", "align", "kinsoku"],
+      "properties": { "fontId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{1,63}$" }, "weight": { "enum": [100, 200, 300, 400, 500, 600, 700, 800, 900] }, "sizePt": { "$ref": "#/$defs/pt" }, "lineHeightPt": { "$ref": "#/$defs/pt" }, "letterSpacingPt": { "type": "number", "minimum": -10, "maximum": 20 }, "align": { "enum": ["start", "center", "end", "justify"] }, "kinsoku": { "enum": ["ja-standard-v1", "none"] } }
+    },
+    "component": {
+      "type": "object", "additionalProperties": false, "required": ["variant", "textRole", "background", "foreground", "borderColor", "borderWidthMm", "paddingMm", "marginMm"],
+      "properties": { "variant": { "enum": ["rule", "centered", "banner", "rail", "plain", "poster", "index", "pull", "boxed", "frame", "captioned", "rounded", "card", "minimal", "tagged", "line", "quiet", "accent"] }, "textRole": { "type": "string", "minLength": 1 }, "background": { "type": "string", "minLength": 1 }, "foreground": { "type": "string", "minLength": 1 }, "borderColor": { "type": "string", "minLength": 1 }, "borderWidthMm": { "$ref": "#/$defs/mm" }, "paddingMm": { "$ref": "#/$defs/mm" }, "marginMm": { "$ref": "#/$defs/mm" } }
+    },
+    "imageComponent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["variant", "textRole", "background", "foreground", "borderColor", "borderWidthMm", "paddingMm", "marginMm", "fit", "positionX", "positionY"],
+      "properties": { "variant": { "enum": ["frame", "captioned", "rounded"] }, "textRole": { "type": "string", "minLength": 1 }, "background": { "type": "string", "minLength": 1 }, "foreground": { "type": "string", "minLength": 1 }, "borderColor": { "type": "string", "minLength": 1 }, "borderWidthMm": { "$ref": "#/$defs/mm" }, "paddingMm": { "$ref": "#/$defs/mm" }, "marginMm": { "$ref": "#/$defs/mm" }, "fit": { "enum": ["contain", "cover"] }, "positionX": { "type": "number", "minimum": 0, "maximum": 1 }, "positionY": { "type": "number", "minimum": 0, "maximum": 1 } }
+    }
+  }
+}

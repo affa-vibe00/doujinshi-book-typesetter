@@ -1,0 +1,53 @@
+{
+  "catalogVersion": 1,
+  "fonts": [
+    {
+      "fontId": "noto-sans-jp",
+      "family": "Noto Sans JP",
+      "style": "Regular",
+      "version": "2.04;241114210129;non-release",
+      "license": "SIL-OFL-1.1",
+      "licenseUrl": "https://scripts.sil.org/OFL",
+      "sha256": "5113756f8a3b5d01b2211025e267c50121e3b36f465b7bbaf3cdaf4c3430bfd0",
+      "file": "fonts/NotoSansJP-VF.ttf",
+      "minWeight": 100,
+      "maxWeight": 900
+    },
+    {
+      "fontId": "noto-serif-jp",
+      "family": "Noto Serif JP",
+      "style": "Regular",
+      "version": "2.02;241114204555;non-release",
+      "license": "SIL-OFL-1.1",
+      "licenseUrl": "https://scripts.sil.org/OFL",
+      "sha256": "b7e0d299a21bd2009eff27aca5e9508c75ab494de222f96bd0bbe355a8d8ced5",
+      "file": "fonts/NotoSerifJP-VF.ttf",
+      "minWeight": 200,
+      "maxWeight": 900
+    },
+    {
+      "fontId": "mplus-2",
+      "family": "M PLUS 2",
+      "style": "Variable",
+      "version": "1.100;4bf69824e45a175b9121b248c46abff103569051",
+      "license": "SIL-OFL-1.1",
+      "licenseUrl": "https://scripts.sil.org/OFL",
+      "sha256": "0d9d9dd6e218900be7f1390ff6aae73686877f77c70a7e97466d94dfad3ddf59",
+      "file": "fonts/MPLUS2-VF.ttf",
+      "minWeight": 100,
+      "maxWeight": 900
+    },
+    {
+      "fontId": "mplus-1-code",
+      "family": "M PLUS 1 Code",
+      "style": "Variable",
+      "version": "1.100;4bf69824e45a175b9121b248c46abff103569051",
+      "license": "SIL-OFL-1.1",
+      "licenseUrl": "https://scripts.sil.org/OFL",
+      "sha256": "ff68678c5bd7e9d9d6ab6d57e4355aabe30f6b8f8bff9bd59baf6a7807dcfd36",
+      "file": "fonts/MPLUS1Code-VF.ttf",
+      "minWeight": 100,
+      "maxWeight": 700
+    }
+  ]
+}

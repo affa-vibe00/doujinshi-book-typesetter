@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "settings": {
+    "bookTitle": "同人音楽派！",
+    "volume": "VOL.3",
+    "sectionTitle": "おすすめ楽曲紹介",
+    "season": "2025 WINTER",
+    "intro": "イベントで出会った作品から、耳に残った音や聴きどころを紹介します。",
+    "itemsPerPage": 3,
+    "startPage": 12
+  },
+  "reviews": [
+    {
+      "title": "The Candy House",
+      "artist": "mew",
+      "circle": "mew",
+      "event": "M3-2025秋",
+      "album": "Sweet Nightmare",
+      "difficulty": "★☆☆",
+      "tags": ["中毒性", "エレクトロポップ", "ホーリーライズ"],
+      "comment": "甘い夢みたいな旋律の奥に、少し危ういエレクトロポップが覗く一枚。",
+      "url": "",
+      "qrImage": ""
+    }
+  ]
+}
