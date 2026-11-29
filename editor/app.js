@@ -71,8 +71,8 @@ const DEFAULT_DESIGN_TEMPLATE_ID = "literary-editorial";
 const DEFAULT_PROJECT = {
   formatVersion: 6,
   document: {
-    title: "同人音楽派！",
-    volume: "VOL.3",
+    title: "サンプル誌",
+    volume: "第1号",
     language: "ja",
     designTemplateId: DEFAULT_DESIGN_TEMPLATE_ID,
     pageSettings: { ...clone(defaultPageSettings), startPage: 12 },
@@ -80,30 +80,30 @@ const DEFAULT_PROJECT = {
   sections: [{
     id: "section-reviews-1",
     type: "review",
-    title: "おすすめ楽曲紹介",
+    title: "作品レビュー",
     template: "review",
     reviewLayout: { pattern: "grid", rows: 3, columns: 1 },
     header: {
-      kicker: "2025 WINTER",
-      intro: "イベントで出会った作品から、耳に残った音や聴きどころを紹介します。",
+      kicker: "作品ピックアップ",
+      intro: "気になる作品を取り上げ、魅力や印象に残ったところを紹介します。",
     },
     items: [
       {
-        title: "The Candy House", artist: "mew", circle: "mew", event: "M3-2025秋",
-        album: "Sweet Nightmare", difficulty: "★☆☆", tags: ["中毒性", "エレクトロポップ", "ホーリーライズ"],
-        comment: "甘い夢みたいな旋律の奥に、少し危ういエレクトロポップが覗く一枚。ツインボーカルの掛け合いと、ループするリズムが心地よく、気づけば何度も再生してしまいます。",
+        title: "星空の散歩道", artist: "サンプルアーティストA", circle: "サンプルサークルA", event: "春の作品展示会",
+        album: "夜空のスケッチ", difficulty: "★☆☆", tags: ["ポップス", "ピアノ", "爽やか"],
+        comment: "軽やかなピアノの旋律と穏やかなリズムが印象的な一曲です。すっきりとしたアレンジで、作業中や移動中にも心地よく楽しめます。",
         url: "", qrImage: "",
       },
       {
-        title: "ふしぎ巡り合う旅", artist: "水里 feat. ruha", circle: "Aqua Piece", event: "M3-2025秋",
-        album: "見習い魔法使いの旅", difficulty: "★☆☆", tags: ["ケルト音楽", "ファンタジー", "軽快"],
-        comment: "ケルト音楽の軽やかな旋律と、ファンタジーらしい笛の音色が印象的。旅の始まりを思わせる弾むリズムに、物語の景色がすっと広がります。ゲーム音楽が好きな人にもすすめたい一曲です。",
+        title: "雨上がりの街", artist: "サンプルアーティストB", circle: "サンプルサークルB", event: "春の作品展示会",
+        album: "季節のノート", difficulty: "★☆☆", tags: ["インスト", "ギター", "穏やか"],
+        comment: "透明感のあるギターの音色が、雨上がりの景色を思わせます。ゆったりとした展開の中に細かな変化があり、最後まで落ち着いて聴ける作品です。",
         url: "", qrImage: "",
       },
       {
-        title: "あの夏の日", artist: "NO.1P", circle: "stellaris.", event: "M3-2025秋",
-        album: "Recollection", difficulty: "★☆☆", tags: ["ポップス", "男性ボーカル", "ノスタルジック"],
-        comment: "ギターとピアノを中心に描かれる、懐かしく澄んだミドルチューン。丁寧に重ねられた音が、夏の記憶をそっと呼び起こします。派手さよりも、曲の世界に自然と浸れるところが魅力です。",
+        title: "小さな灯り", artist: "サンプルアーティストC", circle: "サンプルサークルC", event: "春の作品展示会",
+        album: "夜の喫茶室", difficulty: "★☆☆", tags: ["バラード", "ボーカル", "しっとり"],
+        comment: "やわらかな歌声と控えめな伴奏が、静かな夜の雰囲気を作ります。派手な展開を抑えたアレンジで、歌詞やメロディをじっくり味わえる一曲です。",
         url: "", qrImage: "",
       },
     ],
@@ -1335,7 +1335,7 @@ function moveSection(index, offset) {
 
 function addReviewSection() {
   const section = {
-    id: makeId("section-review"), type: "review", title: "おすすめ楽曲紹介", template: "review",
+    id: makeId("section-review"), type: "review", title: "作品レビュー", template: "review",
     reviewLayout: { pattern: "grid", rows: 3, columns: 1 }, header: { kicker: "", intro: "" }, items: [],
   };
   project.sections.push(section);

@@ -24,17 +24,17 @@ test("レビューを追加すると各見開きが左ページから右ペー�
   const spreads = page.locator("#preview-spreads .spread-pair");
   await expect(spreads).toHaveCount(2);
   const pageLabels = (start) => [
-    [`おすすめ楽曲紹介 ${start}ページ`, `おすすめ楽曲紹介 ${start + 1}ページ`],
-    [`おすすめ楽曲紹介 ${start + 2}ページ`, `おすすめ楽曲紹介 ${start + 3}ページ`],
+    [`作品レビュー ${start}ページ`, `作品レビュー ${start + 1}ページ`],
+    [`作品レビュー ${start + 2}ページ`, `作品レビュー ${start + 3}ページ`],
   ];
   expect(await readSpreadLabels(page)).toEqual(pageLabels(1));
 
   await page.locator('[data-page-setting="startPage"]').fill("12");
   await expect(page.locator("#page-count")).toContainText("4ページ");
   expect(await readSpreadLabels(page)).toEqual(pageLabels(12));
-  const firstReviewPage = page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 12ページ"]');
-  const continuedReviewPage = page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 13ページ"]');
-  await expect(firstReviewPage.locator(".paper-grid-heading")).toContainText("おすすめ楽曲紹介");
+  const firstReviewPage = page.locator('#preview-spreads .sheet[aria-label="作品レビュー 12ページ"]');
+  const continuedReviewPage = page.locator('#preview-spreads .sheet[aria-label="作品レビュー 13ページ"]');
+  await expect(firstReviewPage.locator(".paper-grid-heading")).toContainText("作品レビュー");
   await expect(firstReviewPage.locator(".paper-review")).toHaveCount(2);
   await expect(continuedReviewPage.locator(".paper-review")).toHaveCount(3);
   await expect(continuedReviewPage.locator(".paper-grid-heading")).toHaveCount(0);

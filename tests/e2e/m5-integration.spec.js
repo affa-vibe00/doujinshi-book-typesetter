@@ -17,11 +17,11 @@ test("右綴じ見開きは右から始まり、単ページPDFは文書順で�
   const spreadPages = await page.locator("#preview-spreads .spread-pair").first().locator(".sheet").evaluateAll((sheets) =>
     sheets.map((sheet) => sheet.getAttribute("aria-label")),
   );
-  expect(spreadPages).toEqual(["おすすめ楽曲紹介 2ページ", "おすすめ楽曲紹介 1ページ"]);
+  expect(spreadPages).toEqual(["作品レビュー 2ページ", "作品レビュー 1ページ"]);
   const printPages = await page.locator("#print-pages .sheet").evaluateAll((sheets) =>
     sheets.map((sheet) => sheet.getAttribute("aria-label")),
   );
-  expect(printPages).toEqual(["おすすめ楽曲紹介 1ページ", "おすすめ楽曲紹介 2ページ"]);
+  expect(printPages).toEqual(["作品レビュー 1ページ", "作品レビュー 2ページ"]);
   expect(await pdfPageCount(page)).toBe(2);
 });
 
@@ -40,7 +40,7 @@ test("最終レビュー頁の空き枠は詰めず、枠線なしのまま残�
   await reviewSection.locator('[data-section-field="reviewRows"]').selectOption("2");
   await reviewSection.locator('[data-section-field="reviewColumns"]').selectOption("2");
   await reviewSection.getByRole("button", { name: "＋ 作品" }).click();
-  const lastPage = page.locator('#print-pages .sheet[aria-label="おすすめ楽曲紹介 13ページ"]');
+  const lastPage = page.locator('#print-pages .sheet[aria-label="作品レビュー 13ページ"]');
   await expect(lastPage).toHaveCount(1);
   await expect(lastPage.locator(".paper-grid-slot")).toHaveCount(4);
   await expect(lastPage.locator(".paper-review")).toHaveCount(1);

@@ -27,18 +27,18 @@ test("レビュー紙面パターンとn×mを切り替え、見出し枠と罫�
   for (let index = 0; index < 9; index += 1) await addReview.click();
 
   await expect(pattern).toHaveValue("grid");
-  await expect(page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 1ページ"] .paper-review')).toHaveCount(2);
-  await expect(page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 2ページ"] .paper-review')).toHaveCount(3);
-  await expect(page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 1ページ"] .paper-grid-heading')).toContainText("おすすめ楽曲紹介");
+  await expect(page.locator('#preview-spreads .sheet[aria-label="作品レビュー 1ページ"] .paper-review')).toHaveCount(2);
+  await expect(page.locator('#preview-spreads .sheet[aria-label="作品レビュー 2ページ"] .paper-review')).toHaveCount(3);
+  await expect(page.locator('#preview-spreads .sheet[aria-label="作品レビュー 1ページ"] .paper-grid-heading')).toContainText("作品レビュー");
 
   await rows.selectOption("2");
   await columns.selectOption("2");
-  await expect(page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 1ページ"] .paper-review')).toHaveCount(3);
-  await expect(page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 2ページ"] .paper-review')).toHaveCount(4);
+  await expect(page.locator('#preview-spreads .sheet[aria-label="作品レビュー 1ページ"] .paper-review')).toHaveCount(3);
+  await expect(page.locator('#preview-spreads .sheet[aria-label="作品レビュー 2ページ"] .paper-review')).toHaveCount(4);
 
   await rows.selectOption("4");
   await columns.selectOption("2");
-  const denseGridPage = page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 1ページ"]');
+  const denseGridPage = page.locator('#preview-spreads .sheet[aria-label="作品レビュー 1ページ"]');
   await expect(denseGridPage.locator(".paper-review")).toHaveCount(7);
   await expect(denseGridPage.locator(".paper-cards")).toHaveAttribute("data-grid-rows", "4");
   await expect(denseGridPage.locator(".paper-cards")).toHaveAttribute("data-grid-columns", "2");
@@ -46,8 +46,8 @@ test("レビュー紙面パターンとn×mを切り替え、見出し枠と罫�
   await pattern.selectOption("feature");
   await expect(rows).toHaveValue("3");
   await expect(columns).toHaveValue("2");
-  const featurePage = page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 1ページ"]');
-  const continuedPage = page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 2ページ"]');
+  const featurePage = page.locator('#preview-spreads .sheet[aria-label="作品レビュー 1ページ"]');
+  const continuedPage = page.locator('#preview-spreads .sheet[aria-label="作品レビュー 2ページ"]');
   await expect(featurePage.locator(".paper-review")).toHaveCount(5);
   await expect(continuedPage.locator(".paper-review")).toHaveCount(6);
   const firstSlots = await featurePage.locator(".paper-grid-slot").evaluateAll((slots) => slots.map((slot) => {
@@ -69,7 +69,7 @@ test("レビュー紙面パターンとn×mを切り替え、見出し枠と罫�
   }
   await expect(page.locator("#print-pages .paper-grid-heading")).toHaveCount(1);
   await expect(page.locator("#print-pages .paper-review")).toHaveCount(12);
-  await expect(page.locator('#preview-spreads .sheet[aria-label="おすすめ楽曲紹介 2ページ"] .paper-number').first()).toHaveText("06");
+  await expect(page.locator('#preview-spreads .sheet[aria-label="作品レビュー 2ページ"] .paper-number').first()).toHaveText("06");
 
   await page.getByRole("button", { name: "JSONを保存" }).click();
   const savedProject = await readExportedJson(page);

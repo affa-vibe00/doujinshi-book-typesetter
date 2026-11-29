@@ -6,7 +6,7 @@
     "formatVersion": 6,
     "document": {
       "title": "サンプル誌",
-      "volume": "VOL.1",
+      "volume": "第1号",
       "language": "ja",
       "designTemplateId": "literary-editorial",
       "pageSettings": {
@@ -35,7 +35,7 @@
       {
         "id": "review-1",
         "type": "review",
-        "title": "レビュー",
+        "title": "作品レビュー",
         "template": "review",
         "reviewLayout": {
           "pattern": "grid",
@@ -44,18 +44,18 @@
         },
         "header": {
           "kicker": "SAMPLE",
-          "intro": "紹介文"
+          "intro": "気になる作品を取り上げ、魅力や印象に残ったところを紹介します。"
         },
         "items": [
           {
-            "title": "曲名",
-            "artist": "作家",
-            "circle": "サークル",
+            "title": "星空の散歩道",
+            "artist": "サンプルアーティストA",
+            "circle": "サンプルサークルA",
             "event": "",
             "album": "",
             "difficulty": "—",
             "tags": [],
-            "comment": "レビュー本文",
+            "comment": "軽やかなピアノの旋律と穏やかなリズムが印象的な一曲です。すっきりとしたアレンジで、作業中や移動中にも心地よく楽しめます。",
             "url": ""
           }
         ]
@@ -63,43 +63,43 @@
       {
         "id": "article-1",
         "type": "article",
-        "title": "記事",
+        "title": "読みやすい紙面を作る",
         "template": "column",
         "blocks": [
           {
             "id": "heading-1",
             "type": "heading",
             "level": 1,
-            "text": "見出し",
+            "text": "小さな工夫で、読みやすい紙面に",
             "breakBefore": false
           },
           {
             "id": "paragraph-1",
             "type": "paragraph",
-            "text": "日本語の本文をPDFへ配置します。折り返しと禁則の基本動作を確認するためのサンプルです。"
+            "text": "短い文章でも、見出しや余白を整えると内容を追いやすくなります。段落や引用、画像を組み合わせてページの流れを作ります。"
           },
           {
             "id": "quote-1",
             "type": "quote",
-            "text": "一歩ずつページを作る。",
-            "attribution": "編集部"
+            "text": "余白は、言葉を読み進めるための小さな休符です。",
+            "attribution": "編集メモ"
           },
           {
             "id": "image-1",
             "type": "image",
             "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0YUAAAAASUVORK5CYII=",
-            "alt": "小さな画像"
+            "alt": "紙面に配置するサンプル画像"
           },
           {
             "id": "caption-1",
             "type": "caption",
-            "text": "画像キャプション"
+            "text": "画像と本文を組み合わせたレイアウト例"
           },
           {
             "id": "qa-1",
             "type": "qa",
-            "question": "質問",
-            "answer": "回答"
+            "question": "紙面を読みやすくするには？",
+            "answer": "見出し、段落、余白のリズムを整えると、内容を追いやすくなります。"
           }
         ]
       }

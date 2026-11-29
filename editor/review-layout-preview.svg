@@ -13,84 +13,84 @@
   </defs>
   <rect width="1000" height="1414" fill="#fffefa"/>
   <path d="M82 105h112" stroke="#267669" stroke-width="2"/>
-  <text x="212" y="112" class="sans accent" font-size="17" font-weight="700" letter-spacing="3">LISTENING NOTES · 2025 WINTER</text>
-  <text x="82" y="177" class="serif" font-size="46" font-weight="600" letter-spacing="3">おすすめ楽曲紹介</text>
-  <text x="82" y="214" class="serif muted" font-size="19">イベントで出会った作品から、耳に残った音や聴きどころを紹介します。</text>
+  <text x="212" y="112" class="sans accent" font-size="17" font-weight="700" letter-spacing="3">SAMPLE REVIEW · 作品ピックアップ</text>
+  <text x="82" y="177" class="serif" font-size="46" font-weight="600" letter-spacing="3">作品レビュー</text>
+  <text x="82" y="214" class="serif muted" font-size="19">気になる作品を取り上げ、魅力や印象に残ったところを紹介します。</text>
 
   <g transform="translate(82 254)">
     <rect class="card" x="0" y="0" width="836" height="315" rx="12"/>
     <path d="M2 13v289" stroke="#267669" stroke-width="12" stroke-linecap="round"/>
     <text x="38" y="48" class="sans" fill="#d06b48" font-size="18" font-weight="700">01</text>
-    <text x="88" y="51" class="serif" font-size="30" font-weight="600">The Candy House</text>
-    <text x="88" y="81" class="serif muted" font-size="20">mew</text>
+    <text x="88" y="51" class="serif" font-size="30" font-weight="600">星空の散歩道</text>
+    <text x="88" y="81" class="serif muted" font-size="20">サンプルアーティストA</text>
     <text x="88" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">EVENT</text>
-    <text x="147" y="116" class="serif" font-size="17">M3-2025秋</text>
+    <text x="147" y="116" class="serif" font-size="17">春の作品展示会</text>
     <text x="276" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">CIRCLE</text>
-    <text x="339" y="116" class="serif" font-size="17">mew</text>
+    <text x="339" y="116" class="serif" font-size="17">サンプルサークルA</text>
     <text x="415" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">入手</text>
     <text x="462" y="116" class="serif" fill="#d06b48" font-size="18">★☆☆</text>
-    <rect class="tag" x="88" y="134" width="88" height="27" rx="14"/><text x="101" y="153" class="serif accent" font-size="15">中毒性</text>
-    <rect class="tag" x="183" y="134" width="135" height="27" rx="14"/><text x="196" y="153" class="serif accent" font-size="15">エレクトロポップ</text>
-    <rect class="tag" x="325" y="134" width="106" height="27" rx="14"/><text x="338" y="153" class="serif accent" font-size="15">ホーリーライズ</text>
+    <rect class="tag" x="88" y="134" width="88" height="27" rx="14"/><text x="101" y="153" class="serif accent" font-size="15">ポップス</text>
+    <rect class="tag" x="183" y="134" width="135" height="27" rx="14"/><text x="196" y="153" class="serif accent" font-size="15">ピアノ</text>
+    <rect class="tag" x="325" y="134" width="106" height="27" rx="14"/><text x="338" y="153" class="serif accent" font-size="15">爽やか</text>
     <rect x="720" y="24" width="90" height="84" rx="7" fill="#f6f9f6" stroke="#c5d2ca" stroke-width="2"/>
     <text x="765" y="61" text-anchor="middle" class="sans accent" font-size="22" font-weight="700">QR</text>
     <text x="765" y="82" text-anchor="middle" class="sans muted" font-size="12">作品ページ</text>
     <path d="M38 178h772" stroke="#e6eae6" stroke-width="2"/>
-    <text x="88" y="213" class="serif" font-size="19">甘い夢みたいな旋律の奥に、少し危ういエレクトロポップが覗く一枚。</text>
-    <text x="88" y="244" class="serif" font-size="19">ツインボーカルの掛け合いとループするリズムが心地よく、気づけば</text>
-    <text x="88" y="275" class="serif" font-size="19">何度も再生してしまいます。</text>
+    <text x="88" y="213" class="serif" font-size="19">軽やかなピアノの旋律と、穏やかなリズムが印象的な一曲です。</text>
+    <text x="88" y="244" class="serif" font-size="19">すっきりとしたアレンジで、移動中にも心地よく楽しめます。</text>
+    <text x="88" y="275" class="serif" font-size="19">繰り返し聴きたくなる軽やかな作品です。</text>
   </g>
 
   <g transform="translate(82 590)">
     <rect class="card" x="0" y="0" width="836" height="315" rx="12"/>
     <path d="M2 13v289" stroke="#267669" stroke-width="12" stroke-linecap="round"/>
     <text x="38" y="48" class="sans" fill="#d06b48" font-size="18" font-weight="700">02</text>
-    <text x="88" y="51" class="serif" font-size="30" font-weight="600">ふしぎ巡り合う旅</text>
-    <text x="88" y="81" class="serif muted" font-size="20">水里 feat. ruha · Aqua Piece</text>
+    <text x="88" y="51" class="serif" font-size="30" font-weight="600">雨上がりの街</text>
+    <text x="88" y="81" class="serif muted" font-size="20">サンプルアーティストB · サンプルサークルB</text>
     <text x="88" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">EVENT</text>
-    <text x="147" y="116" class="serif" font-size="17">M3-2025秋</text>
+    <text x="147" y="116" class="serif" font-size="17">春の作品展示会</text>
     <text x="276" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">ALBUM</text>
-    <text x="337" y="116" class="serif" font-size="17">見習い魔法使いの旅</text>
+    <text x="337" y="116" class="serif" font-size="17">季節のノート</text>
     <text x="571" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">入手</text>
     <text x="618" y="116" class="serif" fill="#d06b48" font-size="18">★☆☆</text>
-    <rect class="tag" x="88" y="134" width="102" height="27" rx="14"/><text x="101" y="153" class="serif accent" font-size="15">ケルト音楽</text>
-    <rect class="tag" x="197" y="134" width="104" height="27" rx="14"/><text x="210" y="153" class="serif accent" font-size="15">ファンタジー</text>
-    <rect class="tag" x="308" y="134" width="68" height="27" rx="14"/><text x="321" y="153" class="serif accent" font-size="15">軽快</text>
+    <rect class="tag" x="88" y="134" width="102" height="27" rx="14"/><text x="101" y="153" class="serif accent" font-size="15">インスト</text>
+    <rect class="tag" x="197" y="134" width="104" height="27" rx="14"/><text x="210" y="153" class="serif accent" font-size="15">ギター</text>
+    <rect class="tag" x="308" y="134" width="68" height="27" rx="14"/><text x="321" y="153" class="serif accent" font-size="15">穏やか</text>
     <rect x="720" y="24" width="90" height="84" rx="7" fill="#f6f9f6" stroke="#c5d2ca" stroke-width="2"/>
     <text x="765" y="61" text-anchor="middle" class="sans accent" font-size="22" font-weight="700">QR</text>
     <text x="765" y="82" text-anchor="middle" class="sans muted" font-size="12">作品ページ</text>
     <path d="M38 178h772" stroke="#e6eae6" stroke-width="2"/>
-    <text x="88" y="213" class="serif" font-size="19">ケルト音楽の軽やかな旋律と、ファンタジーらしい笛の音色が印象的。</text>
-    <text x="88" y="244" class="serif" font-size="19">旅の始まりを思わせる弾むリズムに、物語の景色がすっと広がります。</text>
-    <text x="88" y="275" class="serif" font-size="19">ゲーム音楽が好きな人にもすすめたい一曲です。</text>
+    <text x="88" y="213" class="serif" font-size="19">透明感のあるギターの音色が、雨上がりの景色を思わせます。</text>
+    <text x="88" y="244" class="serif" font-size="19">ゆったりとした展開の中に細かな変化があり、最後まで楽しめます。</text>
+    <text x="88" y="275" class="serif" font-size="19">落ち着いた雰囲気のインスト作品です。</text>
   </g>
 
   <g transform="translate(82 926)">
     <rect class="card" x="0" y="0" width="836" height="315" rx="12"/>
     <path d="M2 13v289" stroke="#267669" stroke-width="12" stroke-linecap="round"/>
     <text x="38" y="48" class="sans" fill="#d06b48" font-size="18" font-weight="700">03</text>
-    <text x="88" y="51" class="serif" font-size="30" font-weight="600">あの夏の日</text>
-    <text x="88" y="81" class="serif muted" font-size="20">NO.1P · stellaris.</text>
+    <text x="88" y="51" class="serif" font-size="30" font-weight="600">小さな灯り</text>
+    <text x="88" y="81" class="serif muted" font-size="20">サンプルアーティストC · サンプルサークルC</text>
     <text x="88" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">EVENT</text>
-    <text x="147" y="116" class="serif" font-size="17">M3-2025秋</text>
+    <text x="147" y="116" class="serif" font-size="17">春の作品展示会</text>
     <text x="276" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">ALBUM</text>
-    <text x="337" y="116" class="serif" font-size="17">Recollection</text>
+    <text x="337" y="116" class="serif" font-size="17">夜の喫茶室</text>
     <text x="493" y="116" class="sans muted" font-size="14" font-weight="700" letter-spacing="1">入手</text>
     <text x="540" y="116" class="serif" fill="#d06b48" font-size="18">★☆☆</text>
     <rect class="tag" x="88" y="134" width="68" height="27" rx="14"/><text x="101" y="153" class="serif accent" font-size="15">ポップス</text>
-    <rect class="tag" x="163" y="134" width="123" height="27" rx="14"/><text x="176" y="153" class="serif accent" font-size="15">男性ボーカル</text>
-    <rect class="tag" x="293" y="134" width="126" height="27" rx="14"/><text x="306" y="153" class="serif accent" font-size="15">ノスタルジック</text>
+    <rect class="tag" x="163" y="134" width="123" height="27" rx="14"/><text x="176" y="153" class="serif accent" font-size="15">ボーカル</text>
+    <rect class="tag" x="293" y="134" width="126" height="27" rx="14"/><text x="306" y="153" class="serif accent" font-size="15">しっとり</text>
     <rect x="720" y="24" width="90" height="84" rx="7" fill="#f6f9f6" stroke="#c5d2ca" stroke-width="2"/>
     <text x="765" y="61" text-anchor="middle" class="sans accent" font-size="22" font-weight="700">QR</text>
     <text x="765" y="82" text-anchor="middle" class="sans muted" font-size="12">作品ページ</text>
     <path d="M38 178h772" stroke="#e6eae6" stroke-width="2"/>
-    <text x="88" y="213" class="serif" font-size="19">ギターとピアノを中心に描かれる、懐かしく澄んだミドルチューン。</text>
-    <text x="88" y="244" class="serif" font-size="19">丁寧に重ねられた音が夏の記憶をそっと呼び起こします。派手さよりも、</text>
-    <text x="88" y="275" class="serif" font-size="19">曲の世界に自然と浸れるところが魅力です。</text>
+    <text x="88" y="213" class="serif" font-size="19">やわらかな歌声と控えめな伴奏が、静かな夜の雰囲気を作ります。</text>
+    <text x="88" y="244" class="serif" font-size="19">派手な展開を抑え、歌詞やメロディをじっくり味わえる構成です。</text>
+    <text x="88" y="275" class="serif" font-size="19">一日の終わりに聴きたい穏やかな一曲です。</text>
   </g>
 
   <path d="M82 1300h836" stroke="#d7ddd8" stroke-width="2"/>
-  <text x="82" y="1332" class="sans accent" font-size="15" font-weight="700" letter-spacing="1">同人音楽派！</text>
-  <text x="212" y="1332" class="sans muted" font-size="14" letter-spacing="1">VOL.3</text>
+  <text x="82" y="1332" class="sans accent" font-size="15" font-weight="700" letter-spacing="1">サンプル誌</text>
+  <text x="212" y="1332" class="sans muted" font-size="14" letter-spacing="1">第1号</text>
   <text x="918" y="1332" text-anchor="end" class="sans muted" font-size="14" letter-spacing="1">REVIEW　 /　 12</text>
 </svg>

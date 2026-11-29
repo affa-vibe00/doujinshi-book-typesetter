@@ -6,7 +6,7 @@
     "formatVersion": 6,
     "document": {
       "title": "サンプル誌",
-      "volume": "VOL.1",
+      "volume": "第1号",
       "language": "ja",
       "designTemplateId": "literary-editorial",
       "pageSettings": {
@@ -27,11 +27,11 @@
       {
         "id": "review-1",
         "type": "review",
-        "title": "レビュー",
+        "title": "作品レビュー",
         "template": "review",
         "reviewLayout": { "pattern": "grid", "rows": 3, "columns": 1 },
-        "header": { "kicker": "SAMPLE", "intro": "紹介文" },
-        "items": [{ "title": "曲名", "artist": "作家", "circle": "サークル", "event": "", "album": "", "difficulty": "—", "tags": [], "comment": "レビュー本文", "url": "" }]
+        "header": { "kicker": "作品ピックアップ", "intro": "気になる作品を取り上げ、魅力や印象に残ったところを紹介します。" },
+        "items": [{ "title": "星空の散歩道", "artist": "サンプルアーティストA", "circle": "サンプルサークルA", "event": "春の作品展示会", "album": "夜空のスケッチ", "difficulty": "★☆☆", "tags": ["ピアノ", "爽やか"], "comment": "軽やかなピアノの旋律と穏やかなリズムが印象的な一曲です。すっきりとしたアレンジで、作業中や移動中にも心地よく楽しめます。", "url": "" }]
       }
     ]
   },
